@@ -80,13 +80,16 @@ class _FakeLLM:
     ) -> tuple[TModel, LLMUsage]:
         _ = (tenant_id, temperature, max_retries, timeout_seconds)
         self.captured_messages = list(messages)
-        parsed = response_model.model_validate(
-            {
-                "topic_covered": self.topic_covered,
-                "reply_text": self.reply,
-                "language": "en",
-            }
-        )
+        if response_model.__name__ == "PhrasedQuestion":
+            parsed = response_model.model_validate({"question_text": self.reply, "language": "en"})
+        else:
+            parsed = response_model.model_validate(
+                {
+                    "topic_covered": self.topic_covered,
+                    "reply_text": self.reply,
+                    "language": "en",
+                }
+            )
         usage = LLMUsage(
             provider="fake",
             model="fake-1",
@@ -138,7 +141,7 @@ def test_create_llm_provider_selects_groq_gemini_or_local() -> None:
 
 async def test_dialogue_manager_progresses_script_skip_and_stop() -> None:
     tenant_id = uuid.uuid4()
-    dm = DialogueManager(llm=None)
+    dm = DialogueManager(llm=None, strategy="fixed_script")
     state = DialogueState(process_name="accounts_payable", language="en")
 
     start_res = await dm.next_turn(None, state, tenant_id=tenant_id, action="start")
@@ -184,7 +187,7 @@ async def test_dialogue_manager_stays_on_topic_for_followup_when_not_covered() -
         reply="Hi! Could you tell me what role you play in accounts payable?",
         topic_covered=False,
     )
-    dm = DialogueManager(llm=fake_llm)
+    dm = DialogueManager(llm=fake_llm, strategy="fixed_script")
     tenant_id = uuid.uuid4()
     state = DialogueState(started=True, topic_index=0, turns_on_topic=1)
 

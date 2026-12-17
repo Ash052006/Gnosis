@@ -14,6 +14,7 @@ from gnosis import __version__
 from gnosis.api.routes import health, interviews, ws_interview
 from gnosis.core.config import Settings, get_settings
 from gnosis.core.logging import configure_logging
+from gnosis.interview.coverage import DialoguePolicy
 from gnosis.interview.dialogue import DialogueManager
 from gnosis.llm.budget import TenantBudgetGuard
 from gnosis.llm.registry import create_llm_provider
@@ -57,6 +58,12 @@ def create_app(
         resolved_dialogue = dialogue_manager or DialogueManager(
             llm=llm_provider,
             llm_timeout_seconds=resolved_settings.llm_timeout_seconds,
+            strategy="coverage",
+            policy=DialoguePolicy(
+                max_questions=resolved_settings.dialogue_max_questions,
+                probing_depth=resolved_settings.dialogue_probing_depth,
+                enable_paraphrase=resolved_settings.dialogue_enable_paraphrase,
+            ),
         )
 
         if resolved_settings.voice_preload and voice_bundle is None:

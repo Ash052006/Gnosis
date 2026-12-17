@@ -145,12 +145,12 @@ class SimulatedEmployee:
             else ""
         )
 
-        if topic == "role" or ("role" in q and not is_deep_probe):
+        if topic in {"role", "role_and_scope"} or ("role" in q and not is_deep_probe):
             proc_label = self.gt.process_name.replace("_", " ")
             parts.append(f"I work as a {self.persona.role_label} in the {proc_label} flow.")
             if self.persona.contradiction_notes:
                 parts.append(self.persona.contradiction_notes[0])
-        elif topic == "steps" or "step" in q or "walk me through" in q:
+        elif topic == "steps" or "step" in q or "walk me through the last typical" in q:
             steps = self._slice_by_type(NodeType.STEP, include_tacit=is_deep_probe)
             ratio = 0.85 if is_deep_probe else max(0.35, 1.0 - self.persona.forgetfulness - 0.25)
             keep_count = max(2, int(len(steps) * ratio))
@@ -159,6 +159,17 @@ class SimulatedEmployee:
             docs = self._slice_by_type(NodeType.DOCUMENT, include_tacit=True)
             if docs:
                 parts.append(f"We work with {', '.join(docs[:3])}.")
+        elif topic == "workarounds" or "shortcut" in q or "unwritten" in q:
+            if self.persona.tacit_node_ids:
+                tacit_labels = [
+                    self._nodes_by_id[nid].label
+                    for nid in self.persona.tacit_node_ids
+                    if nid in self._nodes_by_id
+                ]
+                parts.append(f"Off the official SOP, people rely on {', '.join(tacit_labels)}.")
+            else:
+                steps = self._slice_by_type(NodeType.STEP, include_tacit=True)
+                parts.append(f"We stick to {', '.join(steps[:2])} unless urgent.")
         elif topic == "exceptions" or any(
             k in q for k in ("wrong", "exception", "missing", "mismatch", "break")
         ):
@@ -190,7 +201,7 @@ class SimulatedEmployee:
                     if nid in self._nodes_by_id
                 ]
                 parts.append(f"Informally we also rely on {', '.join(tacit_labels)}.")
-        elif topic == "handoffs" or "hand" in q or "approv" in q:
+        elif topic in {"handoffs", "decisions_and_thresholds"} or "hand" in q or "approv" in q:
             other_roles = [
                 n.label
                 for n in self._slice_nodes
@@ -203,12 +214,21 @@ class SimulatedEmployee:
                 parts.append(f"Approvals follow {', '.join(rules)}.")
             if self.persona.contradiction_notes:
                 parts.append(self.persona.contradiction_notes[0])
-        elif topic == "tools" or "tool" in q or "system" in q:
+        elif (
+            topic in {"tools", "tools_and_documents", "inputs_and_outputs"}
+            or "tool" in q
+            or "system" in q
+        ):
             tools = self._slice_by_type(NodeType.TOOL, include_tacit=True)
             docs = self._slice_by_type(NodeType.DOCUMENT, include_tacit=True)
             tools_str = ", ".join(tools) or "email"
-            docs_str = ", ".join(docs[:3]) or "records"
+            docs_str = ", ".join(docs[:4]) or "records"
             parts.append(f"Day-to-day I use {tools_str} for {docs_str}.")
+        elif topic == "volume_and_timing":
+            parts.append(
+                "We handle roughly 40 invoices per day with weekly payment runs and "
+                "occasional 2-day delays on approvals."
+            )
         else:
             steps = self._slice_by_type(NodeType.STEP, include_tacit=is_deep_probe)
             parts.append(f"{vague_prefix}we handle {', '.join(steps[:3])}.")

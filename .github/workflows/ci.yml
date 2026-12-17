@@ -86,9 +86,9 @@ jobs:
         working-directory: backend
         run: >-
           uv run python -m gnosis.evals run
-          --interviewer fixed_script
+          --interviewer fixed_script,coverage_driven
           --mode scripted
-          --seed 42
+          --seeds 42,43
           --output-dir /tmp/gnosis-ci-evals
           --fail-under-exception-recall 0.60
           --fail-under-evidence-validity 0.95

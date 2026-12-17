@@ -1,17 +1,19 @@
-"""CLI evaluation runner (`python -m gnosis.evals run ...`)."""
+"""CLI evaluation runner (`python -m gnosis.evals run ...`) with multi-seed spread."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
 import json
+import shutil
+import statistics
 import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from gnosis.core.config import get_settings
 from gnosis.evals.baseline_extractor import EXTRACTOR_PROMPT_VERSION, extract_baseline_graph
@@ -23,10 +25,28 @@ from gnosis.evals.ground_truth import (
 )
 from gnosis.evals.scoring import EvaluationScores, score_extracted_graph
 from gnosis.evals.simulator import SimulatedEmployee, SimulatedTranscript, run_simulated_interview
+from gnosis.interview.coverage import DialoguePolicy
 from gnosis.interview.dialogue import DialogueManager
 from gnosis.llm.base import LLMProvider
 from gnosis.llm.budget import TenantBudgetGuard
 from gnosis.llm.registry import create_llm_provider
+
+
+class MultiSeedSummary(BaseModel):
+    """Aggregated mean and spread across seeds for one interviewer."""
+
+    interviewer_name: str
+    seeds: list[int]
+    exception_recall_mean: float
+    exception_recall_min: float
+    exception_recall_max: float
+    exception_recall_stdev: float
+    hallucinated_edge_rate_mean: float
+    evidence_validity_mean: float
+    questions_asked_mean: float
+    node_recall_mean: float
+    edge_recall_mean: float
+    total_cost_usd: float
 
 
 class EvaluationReport(BaseModel):
@@ -37,11 +57,13 @@ class EvaluationReport(BaseModel):
     dataset_version: str
     synthetic_disclaimer: str
     seed: int
+    seeds: list[int] = Field(default_factory=list)
     mode: str
     model_version: str | None
     prompt_versions: dict[str, str]
     total_cost_usd: float
     scores: list[EvaluationScores]
+    summaries: list[MultiSeedSummary] = Field(default_factory=list)
     real_interviews_note: str = (
         "No real-interview benchmark runs recorded yet. Real human interviews "
         "will be reported separately from synthetic scores."
@@ -49,9 +71,12 @@ class EvaluationReport(BaseModel):
 
 
 def _git_commit_short() -> str:
+    git_bin = shutil.which("git")
+    if git_bin is None:
+        return "unknown"
     try:
-        out = subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"],  # noqa: S607
+        out = subprocess.check_output(  # noqa: S603
+            [git_bin, "rev-parse", "--short", "HEAD"],
             stderr=subprocess.DEVNULL,
             text=True,
         )
@@ -64,19 +89,67 @@ def _build_dialogue_manager(
     interviewer_name: str,
     *,
     llm: LLMProvider | None,
+    policy: DialoguePolicy | None = None,
 ) -> DialogueManager:
+    resolved_policy = policy or DialoguePolicy(
+        max_questions=14,
+        probing_depth="deep",
+        enable_paraphrase=True,
+    )
     if interviewer_name == "fixed_script":
-        return DialogueManager(llm=None)
+        return DialogueManager(llm=None, strategy="fixed_script")
     if interviewer_name == "llm_v0":
-        return DialogueManager(llm=llm)
-    msg = f"Unknown interviewer '{interviewer_name}'. Supported: fixed_script, llm_v0"
+        return DialogueManager(llm=llm, strategy="fixed_script")
+    if interviewer_name == "freeform_llm":
+        return DialogueManager(llm=llm, strategy="freeform", policy=resolved_policy)
+    if interviewer_name == "coverage_driven":
+        return DialogueManager(llm=llm, strategy="coverage", policy=resolved_policy)
+    msg = (
+        f"Unknown interviewer '{interviewer_name}'. "
+        "Supported: fixed_script, llm_v0, freeform_llm, coverage_driven"
+    )
     raise ValueError(msg)
+
+
+def summarize_across_seeds(scores: list[EvaluationScores]) -> list[MultiSeedSummary]:
+    """Compute mean, min, max, and stdev across seeds per interviewer."""
+    by_name: dict[str, list[EvaluationScores]] = {}
+    for s in scores:
+        by_name.setdefault(s.interviewer_name, []).append(s)
+
+    summaries: list[MultiSeedSummary] = []
+    for name, items in by_name.items():
+        exc_vals = [x.exception_recall for x in items]
+        hal_vals = [x.hallucinated_edge_rate for x in items]
+        ev_vals = [x.evidence_validity_rate for x in items]
+        q_vals = [float(x.questions_asked_total) for x in items]
+        nr_vals = [x.node_recall for x in items]
+        er_vals = [x.edge_recall for x in items]
+        stdev = statistics.stdev(exc_vals) if len(exc_vals) > 1 else 0.0
+        summaries.append(
+            MultiSeedSummary(
+                interviewer_name=name,
+                seeds=[x.seed for x in items],
+                exception_recall_mean=round(statistics.mean(exc_vals), 4),
+                exception_recall_min=round(min(exc_vals), 4),
+                exception_recall_max=round(max(exc_vals), 4),
+                exception_recall_stdev=round(stdev, 4),
+                hallucinated_edge_rate_mean=round(statistics.mean(hal_vals), 4),
+                evidence_validity_mean=round(statistics.mean(ev_vals), 4),
+                questions_asked_mean=round(statistics.mean(q_vals), 2),
+                node_recall_mean=round(statistics.mean(nr_vals), 4),
+                edge_recall_mean=round(statistics.mean(er_vals), 4),
+                total_cost_usd=round(sum(x.cost_usd for x in items), 6),
+            )
+        )
+    return summaries
 
 
 def render_markdown_report(report: EvaluationReport) -> str:
     """Render EvaluationReport as a concise, honest Markdown report."""
+    seeds_str = ", ".join(str(s) for s in (report.seeds or [report.seed]))
     lines: list[str] = [
-        f"# Gnosis Evaluation Report (`{report.dataset_version}`, seed={report.seed})",
+        f"# Gnosis Evaluation Report (`{report.dataset_version}`, seeds=[{seeds_str}])",
         "",
         f"> **Synthetic Disclosure:** {report.synthetic_disclaimer}",
         "",
@@ -88,24 +161,53 @@ def render_markdown_report(report: EvaluationReport) -> str:
         f"- **Prompt versions:** `{json.dumps(report.prompt_versions)}`",
         f"- **Total LLM cost:** `${report.total_cost_usd:.6f}`",
         "",
-        "## Synthetic Evaluation Scores",
-        "",
-        "| Interviewer | Node P / R | Edge P / R | Exception Recall | "
-        "Hallucinated Edge Rate | Evidence Validity | Questions | Cost (USD) |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
+
+    if report.summaries and len(report.seeds) > 1:
+        lines.extend(
+            [
+                "## Multi-Seed Comparison Summary",
+                "",
+                "| Interviewer | Exception Recall (mean +/- sd) | Min-Max | Node R | Edge R | "
+                "Hallucinated Rate | Evidence Validity | Avg Questions |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for m in report.summaries:
+            lines.append(
+                f"| `{m.interviewer_name}` | **{m.exception_recall_mean:.2f}** +/- "
+                f"{m.exception_recall_stdev:.2f} | "
+                f"{m.exception_recall_min:.2f}-{m.exception_recall_max:.2f} | "
+                f"{m.node_recall_mean:.2f} | {m.edge_recall_mean:.2f} | "
+                f"{m.hallucinated_edge_rate_mean:.2f} | {m.evidence_validity_mean:.2f} | "
+                f"{m.questions_asked_mean:.1f} |"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Per-Seed Synthetic Evaluation Scores",
+            "",
+            "| Interviewer | Seed | Node P / R | Edge P / R | Exception Recall | "
+            "Hallucinated Edge Rate | Evidence Validity | Questions | Cost (USD) |",
+            "| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
     for s in report.scores:
         lines.append(
-            f"| `{s.interviewer_name}` | {s.node_precision:.2f} / {s.node_recall:.2f} | "
-            f"{s.edge_precision:.2f} / {s.edge_recall:.2f} | **{s.exception_recall:.2f}** | "
-            f"{s.hallucinated_edge_rate:.2f} | {s.evidence_validity_rate:.2f} | "
-            f"{s.questions_asked_total} | ${s.cost_usd:.4f} |"
+            f"| `{s.interviewer_name}` | {s.seed} | {s.node_precision:.2f} / "
+            f"{s.node_recall:.2f} | {s.edge_precision:.2f} / {s.edge_recall:.2f} | "
+            f"**{s.exception_recall:.2f}** | {s.hallucinated_edge_rate:.2f} | "
+            f"{s.evidence_validity_rate:.2f} | {s.questions_asked_total} | ${s.cost_usd:.4f} |"
         )
 
     lines.append("")
-    lines.append("## Exception Breakdown")
+    lines.append("## Exception Breakdown (First Seed)")
+    first_seed = report.seeds[0] if report.seeds else report.seed
     for s in report.scores:
-        lines.append(f"### `{s.interviewer_name}`")
+        if s.seed != first_seed:
+            continue
+        lines.append(f"### `{s.interviewer_name}` (seed={s.seed})")
         lines.append(
             f"- **Recovered ({len(s.matched_exceptions)}):** "
             f"{', '.join(s.matched_exceptions) or 'None'}"
@@ -136,60 +238,65 @@ async def run_evaluation(
     *,
     interviewers: list[str],
     seed: int = 42,
+    seeds: list[int] | None = None,
     mode: Literal["scripted", "llm"] = "scripted",
-    max_turns_per_persona: int = 12,
+    max_turns_per_persona: int = 16,
     persona_limit: int | None = None,
     ground_truth: SyntheticCompanyGroundTruth | None = None,
 ) -> tuple[EvaluationReport, dict[str, list[SimulatedTranscript]]]:
-    """Run simulated interviews, extract graphs, and compute scores."""
+    """Run simulated interviews across one or more seeds, extract graphs, and compute scores."""
     gt = ground_truth or build_accounts_payable_ground_truth()
     personas = gt.personas[:persona_limit] if persona_limit else gt.personas
+    resolved_seeds = seeds or [seed]
 
     settings = get_settings()
     budget_guard = TenantBudgetGuard(budget_usd=settings.llm_tenant_budget_usd)
     llm = create_llm_provider(settings, budget_guard=budget_guard) if mode == "llm" else None
 
     scores: list[EvaluationScores] = []
-    transcripts_by_interviewer: dict[str, list[SimulatedTranscript]] = {}
+    transcripts_by_key: dict[str, list[SimulatedTranscript]] = {}
 
-    for interviewer_name in interviewers:
-        dm = _build_dialogue_manager(interviewer_name, llm=llm)
-        transcripts: list[SimulatedTranscript] = []
-        for persona in personas:
-            employee = SimulatedEmployee(
-                persona,
-                gt,
-                seed=seed,
-                mode=mode,
-                llm=llm,
-            )
-            tr = await run_simulated_interview(
-                dialogue_manager=dm,
-                employee=employee,
+    for cur_seed in resolved_seeds:
+        for interviewer_name in interviewers:
+            dm = _build_dialogue_manager(interviewer_name, llm=llm)
+            transcripts: list[SimulatedTranscript] = []
+            for persona in personas:
+                employee = SimulatedEmployee(
+                    persona,
+                    gt,
+                    seed=cur_seed,
+                    mode=mode,
+                    llm=llm,
+                )
+                tr = await run_simulated_interview(
+                    dialogue_manager=dm,
+                    employee=employee,
+                    interviewer_name=interviewer_name,
+                    seed=cur_seed,
+                    max_turns=max_turns_per_persona,
+                )
+                transcripts.append(tr)
+
+            extracted = extract_baseline_graph(transcripts, vocabulary_graph=gt.graph)
+            scored = score_extracted_graph(
                 interviewer_name=interviewer_name,
-                seed=seed,
-                max_turns=max_turns_per_persona,
+                seed=cur_seed,
+                mode=mode,
+                extracted=extracted,
+                ground_truth=gt.graph,
+                transcripts=transcripts,
             )
-            transcripts.append(tr)
+            scores.append(scored)
+            transcripts_by_key[f"{interviewer_name}:{cur_seed}"] = transcripts
 
-        extracted = extract_baseline_graph(transcripts, vocabulary_graph=gt.graph)
-        scored = score_extracted_graph(
-            interviewer_name=interviewer_name,
-            seed=seed,
-            mode=mode,
-            extracted=extracted,
-            ground_truth=gt.graph,
-            transcripts=transcripts,
-        )
-        scores.append(scored)
-        transcripts_by_interviewer[interviewer_name] = transcripts
-
+    summaries = summarize_across_seeds(scores)
     report = EvaluationReport(
         generated_at=datetime.now(UTC).isoformat(),
         git_commit=_git_commit_short(),
         dataset_version=gt.dataset_version,
         synthetic_disclaimer=(f"{SYNTHETIC_LABEL}. Simulated employees are easier than real ones."),
-        seed=seed,
+        seed=resolved_seeds[0],
+        seeds=resolved_seeds,
         mode=mode,
         model_version=llm.model_name if llm is not None else None,
         prompt_versions={
@@ -199,12 +306,16 @@ async def run_evaluation(
         },
         total_cost_usd=round(sum(s.cost_usd for s in scores), 6),
         scores=scores,
+        summaries=summaries,
     )
-    return report, transcripts_by_interviewer
+    return report, transcripts_by_key
 
 
 def write_synthetic_datasets(
-    output_dir: Path, *, seed: int = 42, num_cases: int = 60
+    output_dir: Path,
+    *,
+    seed: int = 42,
+    num_cases: int = 60,
 ) -> tuple[Path, Path]:
     """Write versioned synthetic AP ground truth and event log JSON files."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -226,12 +337,17 @@ def main(argv: list[str] | None = None) -> int:
     run_p = sub.add_parser("run", help="Run evaluation against the synthetic company")
     run_p.add_argument(
         "--interviewer",
-        default="fixed_script",
-        help="Comma-separated interviewers (e.g. fixed_script,llm_v0)",
+        default="fixed_script,freeform_llm,coverage_driven",
+        help="Comma-separated interviewers",
     )
     run_p.add_argument("--seed", type=int, default=42)
+    run_p.add_argument(
+        "--seeds",
+        default=None,
+        help="Optional comma-separated seeds (e.g. 42,43,44,45,46)",
+    )
     run_p.add_argument("--mode", choices=["scripted", "llm"], default="scripted")
-    run_p.add_argument("--max-turns-per-persona", type=int, default=12)
+    run_p.add_argument("--max-turns-per-persona", type=int, default=16)
     run_p.add_argument("--persona-limit", type=int, default=None)
     run_p.add_argument("--output-dir", default="evals/reports")
     run_p.add_argument("--report-name", default=None)
@@ -253,10 +369,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     interviewers = [x.strip() for x in str(args.interviewer).split(",") if x.strip()]
+    parsed_seeds = (
+        [int(s.strip()) for s in str(args.seeds).split(",") if s.strip()]
+        if args.seeds
+        else [args.seed]
+    )
     report, _ = asyncio.run(
         run_evaluation(
             interviewers=interviewers,
-            seed=args.seed,
+            seed=parsed_seeds[0],
+            seeds=parsed_seeds,
             mode=args.mode,
             max_turns_per_persona=args.max_turns_per_persona,
             persona_limit=args.persona_limit,
@@ -265,7 +387,7 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = args.report_name or f"eval_seed{args.seed}_{args.mode}"
+    stem = args.report_name or f"eval_seed{parsed_seeds[0]}_{args.mode}"
     json_path = out_dir / f"{stem}.json"
     md_path = out_dir / f"{stem}.md"
     json_path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")

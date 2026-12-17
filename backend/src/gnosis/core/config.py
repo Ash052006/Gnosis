@@ -83,6 +83,10 @@ class Settings(BaseSettings):
     voice_preload: bool = False
     voice_queue_maxsize: int = Field(default=128, ge=8, le=2048)
 
+    dialogue_max_questions: int = Field(default=12, ge=3, le=30)
+    dialogue_probing_depth: Literal["shallow", "standard", "deep"] = "standard"
+    dialogue_enable_paraphrase: bool = True
+
     @model_validator(mode="after")
     def _validate_and_resolve(self) -> Settings:
         dotenv_map: dict[str, str | None] | None = None
