@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    name: Backend Lint, Type-Check & Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.6-alpine
+        env:
+          POSTGRES_DB: gnosis
+          POSTGRES_USER: gnosis_admin
+          POSTGRES_PASSWORD: gnosis_local_dev_admin_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gnosis_admin -d gnosis"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7.4.1-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --frozen --all-groups
+
+      - name: Ruff lint & format check
+        working-directory: backend
+        run: |
+          uv run ruff check src tests migrations
+          uv run ruff format --check src tests migrations
+
+      - name: Mypy strict type check
+        working-directory: backend
+        run: uv run mypy src tests
+
+      - name: Dependency vulnerability scan (pip-audit)
+        working-directory: backend
+        run: uv run pip-audit
+
+      - name: Run database migrations
+        working-directory: backend
+        env:
+          GNOSIS_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis
+          GNOSIS_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis
+          GNOSIS_APP_DB_USER: gnosis_app
+          GNOSIS_APP_DB_PASSWORD: gnosis_local_dev_app_pw
+        run: uv run alembic upgrade head
+
+      - name: Run pytest (unit + integration)
+        working-directory: backend
+        env:
+          GNOSIS_TEST_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis
+          GNOSIS_TEST_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis
+          GNOSIS_TEST_REDIS_URL: redis://localhost:6379/0
+        run: uv run pytest
+
+  frontend:
+    name: Frontend Lint, Type-Check & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: TypeScript & Vite build
+        working-directory: frontend
+        run: npm run build
+
+      - name: Frontend dependency audit
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  containers:
+    name: Build & Scan Docker Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build backend & frontend images
+        run: |
+          docker build -t gnosis-backend:ci ./backend
+          docker build -t gnosis-frontend:ci ./frontend
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@0.29.0
+        with:
+          image-ref: gnosis-backend:ci
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+
+      - name: Scan frontend image with Trivy
+        uses: aquasecurity/trivy-action@0.29.0
+        with:
+          image-ref: gnosis-frontend:ci
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
