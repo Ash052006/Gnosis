@@ -16,7 +16,7 @@ jobs:
         env:
           POSTGRES_DB: gnosis
           POSTGRES_USER: gnosis_admin
-          POSTGRES_PASSWORD: gnosis_local_dev_admin_pw
+          POSTGRES_PASSWORD: gnosis_local_dev_admin_pw  # pragma: allowlist secret
         ports:
           - 5432:5432
         options: >-
@@ -68,19 +68,30 @@ jobs:
       - name: Run database migrations
         working-directory: backend
         env:
-          GNOSIS_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis
-          GNOSIS_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis
+          GNOSIS_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis  # pragma: allowlist secret
+          GNOSIS_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis  # pragma: allowlist secret
           GNOSIS_APP_DB_USER: gnosis_app
-          GNOSIS_APP_DB_PASSWORD: gnosis_local_dev_app_pw
+          GNOSIS_APP_DB_PASSWORD: gnosis_local_dev_app_pw  # pragma: allowlist secret
         run: uv run alembic upgrade head
 
       - name: Run pytest (unit + integration)
         working-directory: backend
         env:
-          GNOSIS_TEST_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis
-          GNOSIS_TEST_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis
+          GNOSIS_TEST_DATABASE_URL: postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@localhost:5432/gnosis  # pragma: allowlist secret
+          GNOSIS_TEST_MIGRATION_DATABASE_URL: postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@localhost:5432/gnosis  # pragma: allowlist secret
           GNOSIS_TEST_REDIS_URL: redis://localhost:6379/0
         run: uv run pytest
+
+      - name: Run evaluation regression subset (scripted mode)
+        working-directory: backend
+        run: >-
+          uv run python -m gnosis.evals run
+          --interviewer fixed_script
+          --mode scripted
+          --seed 42
+          --output-dir /tmp/gnosis-ci-evals
+          --fail-under-exception-recall 0.60
+          --fail-under-evidence-validity 0.95
 
   frontend:
     name: Frontend Lint, Type-Check & Build

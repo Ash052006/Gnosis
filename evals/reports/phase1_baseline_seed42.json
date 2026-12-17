@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-17T18:07:45.898246+00:00",
+  "git_commit": "06f062c",
+  "dataset_version": "synthetic-ap-v1",
+  "synthetic_disclaimer": "SYNTHETIC - DO NOT TREAT AS REAL CUSTOMER DATA. Simulated employees are easier than real ones.",
+  "seed": 42,
+  "mode": "scripted",
+  "model_version": null,
+  "prompt_versions": {
+    "dialogue_manager": "dialogue-v0.2",
+    "simulated_employee": "sim-employee-v0.1",
+    "extractor": "baseline-lexical-v0.1"
+  },
+  "total_cost_usd": 0.0,
+  "scores": [
+    {
+      "interviewer_name": "fixed_script",
+      "seed": 42,
+      "mode": "scripted",
+      "node_precision": 1.0,
+      "node_recall": 0.6491,
+      "edge_precision": 1.0,
+      "edge_recall": 0.3563,
+      "exception_recall": 0.7,
+      "hallucinated_edge_rate": 0.0,
+      "evidence_validity_rate": 1.0,
+      "questions_asked_total": 25,
+      "questions_per_exception_found": 3.57,
+      "matched_node_count": 37,
+      "ground_truth_node_count": 57,
+      "extracted_node_count": 37,
+      "matched_edge_count": 31,
+      "ground_truth_edge_count": 87,
+      "extracted_edge_count": 31,
+      "matched_exceptions": [
+        "Missing Purchase Order",
+        "Price Mismatch",
+        "Duplicate Invoice",
+        "Approval Above Threshold",
+        "Unknown Vendor",
+        "GRN Quantity Mismatch",
+        "Bank Detail Change Hold"
+      ],
+      "missed_exceptions": [
+        "GST or Tax Mismatch",
+        "Expired Contract Rate",
+        "Split PO Threshold Bypass"
+      ],
+      "cost_usd": 0.0
+    }
+  ],
+  "real_interviews_note": "No real-interview benchmark runs recorded yet. Real human interviews will be reported separately from synthetic scores."
+}

@@ -85,10 +85,20 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _validate_and_resolve(self) -> Settings:
-        if self.groq_api_key is None and (env_groq := os.getenv("GROQ_API_KEY")):
-            self.groq_api_key = SecretStr(env_groq)
-        if self.gemini_api_key is None and (env_gemini := os.getenv("GEMINI_API_KEY")):
-            self.gemini_api_key = SecretStr(env_gemini)
+        dotenv_map: dict[str, str | None] | None = None
+        if self.groq_api_key is None or self.gemini_api_key is None:
+            from dotenv import dotenv_values
+
+            dotenv_map = dotenv_values(".env")
+
+        if self.groq_api_key is None:
+            env_groq = os.getenv("GROQ_API_KEY") or (dotenv_map or {}).get("GROQ_API_KEY")
+            if env_groq:
+                self.groq_api_key = SecretStr(env_groq)
+        if self.gemini_api_key is None:
+            env_gemini = os.getenv("GEMINI_API_KEY") or (dotenv_map or {}).get("GEMINI_API_KEY")
+            if env_gemini:
+                self.gemini_api_key = SecretStr(env_gemini)
         if self.worker_max_backoff_seconds < self.worker_base_backoff_seconds:
             msg = "worker_max_backoff_seconds must be >= worker_base_backoff_seconds"
             raise ValueError(msg)

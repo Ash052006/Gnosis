@@ -1,0 +1,3565 @@
+{
+  "dataset_version": "synthetic-ap-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC - DO NOT TREAT AS REAL CUSTOMER DATA",
+  "company_name": "SynthBuild Infra Pvt Ltd (SYNTHETIC)",
+  "process_name": "accounts_payable",
+  "graph": {
+    "schema_version": "ontology-v0",
+    "process_name": "accounts_payable",
+    "nodes": [
+      {
+        "id": "team_fin_ops",
+        "node_type": "Team",
+        "label": "Finance Operations",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:team_fin_ops"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "proc_ap",
+        "node_type": "Process",
+        "label": "Accounts Payable",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:proc_ap"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "role_ap_clerk",
+        "node_type": "Role",
+        "label": "AP Clerk",
+        "description": "",
+        "aliases": [
+          "accounts clerk",
+          "billing executive"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:role_ap_clerk"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "role_procurement",
+        "node_type": "Role",
+        "label": "Procurement Officer",
+        "description": "",
+        "aliases": [
+          "buyer",
+          "purchasing"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:role_procurement"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "role_site_mgr",
+        "node_type": "Role",
+        "label": "Site Manager",
+        "description": "",
+        "aliases": [
+          "project manager",
+          "site lead"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:role_site_mgr"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "role_controller",
+        "node_type": "Role",
+        "label": "Finance Controller",
+        "description": "",
+        "aliases": [
+          "CFO",
+          "finance head",
+          "controller"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:role_controller"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "role_treasury",
+        "node_type": "Role",
+        "label": "Treasury Analyst",
+        "description": "",
+        "aliases": [
+          "payments team"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:role_treasury"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "tool_sap",
+        "node_type": "Tool",
+        "label": "SAP ERP",
+        "description": "",
+        "aliases": [
+          "SAP",
+          "the ERP",
+          "MIRO"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:tool_sap"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "tool_tickets",
+        "node_type": "Tool",
+        "label": "Ticketing Portal",
+        "description": "",
+        "aliases": [
+          "Jira",
+          "AP desk",
+          "helpdesk"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:tool_tickets"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "tool_email",
+        "node_type": "Tool",
+        "label": "Email and Messaging",
+        "description": "",
+        "aliases": [
+          "Outlook",
+          "email",
+          "WhatsApp"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:tool_email"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "doc_invoice",
+        "node_type": "Document",
+        "label": "Vendor Invoice",
+        "description": "",
+        "aliases": [
+          "invoice",
+          "bill"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:doc_invoice"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "doc_po",
+        "node_type": "Document",
+        "label": "Purchase Order",
+        "description": "",
+        "aliases": [
+          "PO",
+          "purchase order"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:doc_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "doc_grn",
+        "node_type": "Document",
+        "label": "Goods Receipt Note",
+        "description": "",
+        "aliases": [
+          "GRN",
+          "delivery receipt"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:doc_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "doc_vendor_form",
+        "node_type": "Document",
+        "label": "Vendor Master Record",
+        "description": "",
+        "aliases": [
+          "vendor KYC"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:doc_vendor_form"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "doc_payment_batch",
+        "node_type": "Document",
+        "label": "Payment Batch",
+        "description": "",
+        "aliases": [
+          "NEFT batch",
+          "bank file"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:doc_payment_batch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "metric_cycle_time",
+        "node_type": "Metric",
+        "label": "Invoice Cycle Time",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:metric_cycle_time"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "metric_first_pass",
+        "node_type": "Metric",
+        "label": "First-Pass Match Rate",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:metric_first_pass"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_01_receive_invoice",
+        "node_type": "Step",
+        "label": "Receive Vendor Invoice",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_01_receive_invoice"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_02_scan_ocr",
+        "node_type": "Step",
+        "label": "Scan and Index Invoice",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_02_scan_ocr"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_03_check_vendor",
+        "node_type": "Step",
+        "label": "Verify Vendor Active in Master",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_03_check_vendor"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_04_onboard_vendor",
+        "node_type": "Step",
+        "label": "Collect Vendor KYC and Onboard",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_04_onboard_vendor"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_05_check_duplicate",
+        "node_type": "Step",
+        "label": "Check for Duplicate Invoice Number",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_05_check_duplicate"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_06_reject_duplicate",
+        "node_type": "Step",
+        "label": "Reject and Log Duplicate Invoice",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_06_reject_duplicate"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_07_lookup_po",
+        "node_type": "Step",
+        "label": "Lookup Purchase Order in ERP",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_07_lookup_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_08_hold_missing_po",
+        "node_type": "Step",
+        "label": "Put Missing-PO Invoice on Hold",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_08_hold_missing_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_09_retro_po",
+        "node_type": "Step",
+        "label": "Request Retroactive PO or Site Confirmation",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_09_retro_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_10_check_grn",
+        "node_type": "Step",
+        "label": "Verify Goods Receipt Note",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_10_check_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_11_chase_site_grn",
+        "node_type": "Step",
+        "label": "Chase Site Manager for GRN Confirmation",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_11_chase_site_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_12_three_way_match",
+        "node_type": "Step",
+        "label": "Perform Three-Way Match",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_12_three_way_match"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_13_auto_clear_variance",
+        "node_type": "Step",
+        "label": "Auto-Post Small Price Variance",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_13_auto_clear_variance"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_14_escalate_price",
+        "node_type": "Step",
+        "label": "Open Price Mismatch Ticket with Procurement",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_14_escalate_price"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_15_validate_tax",
+        "node_type": "Step",
+        "label": "Validate GST and Tax Codes",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_15_validate_tax"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_16_return_tax_fix",
+        "node_type": "Step",
+        "label": "Request Corrected Tax Invoice from Vendor",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_16_return_tax_fix"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_17_check_contract",
+        "node_type": "Step",
+        "label": "Check Rate Card and Contract Expiry",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_17_check_contract"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_18_verify_bank_change",
+        "node_type": "Step",
+        "label": "Verify Bank Account Change via Callback",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_18_verify_bank_change"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_19_flag_split_po",
+        "node_type": "Step",
+        "label": "Flag Split Invoices for Threshold Audit",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_19_flag_split_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_20_route_approval",
+        "node_type": "Step",
+        "label": "Route Invoice for Amount Approval",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_20_route_approval"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_21_controller_signoff",
+        "node_type": "Step",
+        "label": "Approve High-Value Invoice",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_21_controller_signoff"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_22_post_erp",
+        "node_type": "Step",
+        "label": "Post Approved Liability in SAP ERP",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_22_post_erp"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_23_build_payment_batch",
+        "node_type": "Step",
+        "label": "Prepare Weekly Payment Batch",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_23_build_payment_batch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_24_release_payment",
+        "node_type": "Step",
+        "label": "Execute Bank Transfer Release",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_24_release_payment"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "step_25_reconcile_ledger",
+        "node_type": "Step",
+        "label": "Reconcile Bank Statement and Close Case",
+        "description": "",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:step_25_reconcile_ledger"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_missing_po",
+        "node_type": "Exception",
+        "label": "Missing Purchase Order",
+        "description": "",
+        "aliases": [
+          "no PO",
+          "without PO"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_missing_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_price_mismatch",
+        "node_type": "Exception",
+        "label": "Price Mismatch",
+        "description": "",
+        "aliases": [
+          "rate difference"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_price_mismatch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_duplicate_inv",
+        "node_type": "Exception",
+        "label": "Duplicate Invoice",
+        "description": "",
+        "aliases": [
+          "double bill"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_duplicate_inv"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_high_value",
+        "node_type": "Exception",
+        "label": "Approval Above Threshold",
+        "description": "",
+        "aliases": [
+          "above limit"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_high_value"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_unknown_vendor",
+        "node_type": "Exception",
+        "label": "Unknown Vendor",
+        "description": "",
+        "aliases": [
+          "unregistered vendor"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_unknown_vendor"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_grn_mismatch",
+        "node_type": "Exception",
+        "label": "GRN Quantity Mismatch",
+        "description": "",
+        "aliases": [
+          "missing GRN",
+          "short delivery"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_grn_mismatch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_tax_mismatch",
+        "node_type": "Exception",
+        "label": "GST or Tax Mismatch",
+        "description": "",
+        "aliases": [
+          "wrong GST",
+          "tax mismatch"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_tax_mismatch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_bank_change",
+        "node_type": "Exception",
+        "label": "Bank Detail Change Hold",
+        "description": "",
+        "aliases": [
+          "new bank account"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_bank_change"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_expired_contract",
+        "node_type": "Exception",
+        "label": "Expired Contract Rate",
+        "description": "",
+        "aliases": [
+          "old rate card"
+        ],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_expired_contract"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "exc_split_po",
+        "node_type": "Exception",
+        "label": "Split PO Threshold Bypass",
+        "description": "",
+        "aliases": [
+          "split billing"
+        ],
+        "threshold": null,
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:exc_split_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "rule_approval_threshold",
+        "node_type": "Rule",
+        "label": "Controller Approval Threshold",
+        "description": "Invoices above threshold require Finance Controller approval.",
+        "aliases": [],
+        "threshold": {
+          "field": "invoice_amount",
+          "operator": ">",
+          "value": 50000.0,
+          "unit": "INR"
+        },
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:rule_approval_threshold"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "rule_tacit_transporter",
+        "node_type": "Rule",
+        "label": "Repeat Transporter Non-PO Fast-Track",
+        "description": "Unwritten rule: local transporter bills under 25,000 INR without PO are cleared on site manager email/WhatsApp.",
+        "aliases": [],
+        "threshold": {
+          "field": "invoice_amount",
+          "operator": "<=",
+          "value": 25000.0,
+          "unit": "INR"
+        },
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:rule_tacit_transporter"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "rule_tacit_tolerance",
+        "node_type": "Rule",
+        "label": "Small Price Variance Auto-Clear",
+        "description": "Unwritten rule: AP clerks auto-post price differences up to 500 INR or 2% without raising a procurement ticket.",
+        "aliases": [],
+        "threshold": {
+          "field": "price_variance_inr",
+          "operator": "<=",
+          "value": 500.0,
+          "unit": "INR"
+        },
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:rule_tacit_tolerance"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "rule_tacit_monthend",
+        "node_type": "Rule",
+        "label": "Month-End Freeze Verbal Override",
+        "description": "Unwritten rule: in the last 2 days of the month, urgent bills skip full PO amendment if controller gives verbal OK.",
+        "aliases": [],
+        "threshold": null,
+        "tacit": true,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:rule_tacit_monthend"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "rule_bank_callback",
+        "node_type": "Rule",
+        "label": "Bank Change Dual Callback Verification",
+        "description": "Any vendor bank detail update must be verified by phone callback to a pre-registered contact before payment.",
+        "aliases": [],
+        "threshold": null,
+        "tacit": false,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:rule_bank_callback"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_team_role_1",
+        "edge_type": "PART_OF",
+        "source_id": "role_ap_clerk",
+        "target_id": "team_fin_ops",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_team_role_1"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_team_role_2",
+        "edge_type": "PART_OF",
+        "source_id": "role_controller",
+        "target_id": "team_fin_ops",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_team_role_2"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_team_role_3",
+        "edge_type": "PART_OF",
+        "source_id": "role_treasury",
+        "target_id": "team_fin_ops",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_team_role_3"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_proc_step_01",
+        "edge_type": "PART_OF",
+        "source_id": "step_01_receive_invoice",
+        "target_id": "proc_ap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_proc_step_01"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_proc_step_12",
+        "edge_type": "PART_OF",
+        "source_id": "step_12_three_way_match",
+        "target_id": "proc_ap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_proc_step_12"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_proc_step_22",
+        "edge_type": "PART_OF",
+        "source_id": "step_22_post_erp",
+        "target_id": "proc_ap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_proc_step_22"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_proc_step_24",
+        "edge_type": "PART_OF",
+        "source_id": "step_24_release_payment",
+        "target_id": "proc_ap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_proc_step_24"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_01",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_01_receive_invoice",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_01"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_02",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_02_scan_ocr",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_02"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_03",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_03_check_vendor",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_03"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_04",
+        "edge_type": "PERFORMS",
+        "source_id": "role_procurement",
+        "target_id": "step_04_onboard_vendor",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_04"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_05",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_05_check_duplicate",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_05"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_06",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_06_reject_duplicate",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_06"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_07",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_07_lookup_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_07"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_08",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_08_hold_missing_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_08"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_09",
+        "edge_type": "PERFORMS",
+        "source_id": "role_procurement",
+        "target_id": "step_09_retro_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_09"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_10",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_10_check_grn",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_10"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_11",
+        "edge_type": "PERFORMS",
+        "source_id": "role_site_mgr",
+        "target_id": "step_11_chase_site_grn",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_11"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_12",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_12_three_way_match",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_12"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_13",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_13_auto_clear_variance",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_13"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_14",
+        "edge_type": "PERFORMS",
+        "source_id": "role_procurement",
+        "target_id": "step_14_escalate_price",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_14"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_15",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_15_validate_tax",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_15"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_16",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_16_return_tax_fix",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_16"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_17",
+        "edge_type": "PERFORMS",
+        "source_id": "role_procurement",
+        "target_id": "step_17_check_contract",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_17"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_18",
+        "edge_type": "PERFORMS",
+        "source_id": "role_treasury",
+        "target_id": "step_18_verify_bank_change",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_18"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_19",
+        "edge_type": "PERFORMS",
+        "source_id": "role_controller",
+        "target_id": "step_19_flag_split_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_19"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_20",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_20_route_approval",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_20"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_21",
+        "edge_type": "PERFORMS",
+        "source_id": "role_controller",
+        "target_id": "step_21_controller_signoff",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_21"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_22",
+        "edge_type": "PERFORMS",
+        "source_id": "role_ap_clerk",
+        "target_id": "step_22_post_erp",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_22"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_23",
+        "edge_type": "PERFORMS",
+        "source_id": "role_treasury",
+        "target_id": "step_23_build_payment_batch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_23"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_24",
+        "edge_type": "PERFORMS",
+        "source_id": "role_treasury",
+        "target_id": "step_24_release_payment",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_24"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_perf_25",
+        "edge_type": "PERFORMS",
+        "source_id": "role_treasury",
+        "target_id": "step_25_reconcile_ledger",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_perf_25"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_01_02",
+        "edge_type": "NEXT",
+        "source_id": "step_01_receive_invoice",
+        "target_id": "step_02_scan_ocr",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_01_02"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_02_03",
+        "edge_type": "NEXT",
+        "source_id": "step_02_scan_ocr",
+        "target_id": "step_03_check_vendor",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_02_03"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_03_05",
+        "edge_type": "NEXT",
+        "source_id": "step_03_check_vendor",
+        "target_id": "step_05_check_duplicate",
+        "condition": "vendor active",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_03_05"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_05_07",
+        "edge_type": "NEXT",
+        "source_id": "step_05_check_duplicate",
+        "target_id": "step_07_lookup_po",
+        "condition": "unique invoice",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_05_07"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_07_10",
+        "edge_type": "NEXT",
+        "source_id": "step_07_lookup_po",
+        "target_id": "step_10_check_grn",
+        "condition": "PO found",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_07_10"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_10_12",
+        "edge_type": "NEXT",
+        "source_id": "step_10_check_grn",
+        "target_id": "step_12_three_way_match",
+        "condition": "GRN present",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_10_12"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_12_15",
+        "edge_type": "NEXT",
+        "source_id": "step_12_three_way_match",
+        "target_id": "step_15_validate_tax",
+        "condition": "matched",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_12_15"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_15_20",
+        "edge_type": "NEXT",
+        "source_id": "step_15_validate_tax",
+        "target_id": "step_20_route_approval",
+        "condition": "GST valid",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_15_20"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_20_22",
+        "edge_type": "NEXT",
+        "source_id": "step_20_route_approval",
+        "target_id": "step_22_post_erp",
+        "condition": "approved",
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_20_22"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_22_23",
+        "edge_type": "NEXT",
+        "source_id": "step_22_post_erp",
+        "target_id": "step_23_build_payment_batch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_22_23"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_23_24",
+        "edge_type": "NEXT",
+        "source_id": "step_23_build_payment_batch",
+        "target_id": "step_24_release_payment",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_23_24"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_next_24_25",
+        "edge_type": "NEXT",
+        "source_id": "step_24_release_payment",
+        "target_id": "step_25_reconcile_ledger",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_next_24_25"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_unknown",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_03_check_vendor",
+        "target_id": "exc_unknown_vendor",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_unknown"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_unknown",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_unknown_vendor",
+        "target_id": "step_04_onboard_vendor",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_unknown"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_dup",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_05_check_duplicate",
+        "target_id": "exc_duplicate_inv",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_dup"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_dup",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_duplicate_inv",
+        "target_id": "step_06_reject_duplicate",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_dup"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_nopo",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_07_lookup_po",
+        "target_id": "exc_missing_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_nopo"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_nopo",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_missing_po",
+        "target_id": "step_08_hold_missing_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_nopo"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_nopo_retro",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_missing_po",
+        "target_id": "step_09_retro_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_nopo_retro"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_grn",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_10_check_grn",
+        "target_id": "exc_grn_mismatch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_grn",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_grn_mismatch",
+        "target_id": "step_11_chase_site_grn",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_price",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_12_three_way_match",
+        "target_id": "exc_price_mismatch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_price"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_price_auto",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_price_mismatch",
+        "target_id": "step_13_auto_clear_variance",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_price_auto"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_price_esc",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_price_mismatch",
+        "target_id": "step_14_escalate_price",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_price_esc"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_tax",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_15_validate_tax",
+        "target_id": "exc_tax_mismatch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_tax"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_tax",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_tax_mismatch",
+        "target_id": "step_16_return_tax_fix",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_tax"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_contract",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_12_three_way_match",
+        "target_id": "exc_expired_contract",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_contract"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_contract",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_expired_contract",
+        "target_id": "step_17_check_contract",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_contract"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_bank",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_23_build_payment_batch",
+        "target_id": "exc_bank_change",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_bank"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_bank",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_bank_change",
+        "target_id": "step_18_verify_bank_change",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_bank"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_split",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_20_route_approval",
+        "target_id": "exc_split_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_split"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_split",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_split_po",
+        "target_id": "step_19_flag_split_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_split"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_trig_high",
+        "edge_type": "TRIGGERS",
+        "source_id": "step_20_route_approval",
+        "target_id": "exc_high_value",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_trig_high"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_hand_high",
+        "edge_type": "HANDLED_BY",
+        "source_id": "exc_high_value",
+        "target_id": "step_21_controller_signoff",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_hand_high"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_gov_thresh",
+        "edge_type": "GOVERNED_BY",
+        "source_id": "step_20_route_approval",
+        "target_id": "rule_approval_threshold",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_gov_thresh"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_gov_transp",
+        "edge_type": "GOVERNED_BY",
+        "source_id": "exc_missing_po",
+        "target_id": "rule_tacit_transporter",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_gov_transp"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_gov_tol",
+        "edge_type": "GOVERNED_BY",
+        "source_id": "step_13_auto_clear_variance",
+        "target_id": "rule_tacit_tolerance",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_gov_tol"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_gov_monthend",
+        "edge_type": "GOVERNED_BY",
+        "source_id": "step_21_controller_signoff",
+        "target_id": "rule_tacit_monthend",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_gov_monthend"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_gov_bank",
+        "edge_type": "GOVERNED_BY",
+        "source_id": "step_18_verify_bank_change",
+        "target_id": "rule_bank_callback",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_gov_bank"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_sap_1",
+        "edge_type": "USES",
+        "source_id": "step_07_lookup_po",
+        "target_id": "tool_sap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_sap_1"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_sap_2",
+        "edge_type": "USES",
+        "source_id": "step_12_three_way_match",
+        "target_id": "tool_sap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_sap_2"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_sap_3",
+        "edge_type": "USES",
+        "source_id": "step_22_post_erp",
+        "target_id": "tool_sap",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_sap_3"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_tkt_1",
+        "edge_type": "USES",
+        "source_id": "step_08_hold_missing_po",
+        "target_id": "tool_tickets",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_tkt_1"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_tkt_2",
+        "edge_type": "USES",
+        "source_id": "step_14_escalate_price",
+        "target_id": "tool_tickets",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_tkt_2"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_eml_1",
+        "edge_type": "USES",
+        "source_id": "step_11_chase_site_grn",
+        "target_id": "tool_email",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_eml_1"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_use_eml_2",
+        "edge_type": "USES",
+        "source_id": "step_16_return_tax_fix",
+        "target_id": "tool_email",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_use_eml_2"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_cons_inv",
+        "edge_type": "CONSUMES",
+        "source_id": "step_02_scan_ocr",
+        "target_id": "doc_invoice",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_cons_inv"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_cons_po",
+        "edge_type": "CONSUMES",
+        "source_id": "step_12_three_way_match",
+        "target_id": "doc_po",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_cons_po"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_cons_grn",
+        "edge_type": "CONSUMES",
+        "source_id": "step_12_three_way_match",
+        "target_id": "doc_grn",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_cons_grn"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_cons_vm",
+        "edge_type": "CONSUMES",
+        "source_id": "step_03_check_vendor",
+        "target_id": "doc_vendor_form",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_cons_vm"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_prod_batch",
+        "edge_type": "PRODUCES",
+        "source_id": "step_23_build_payment_batch",
+        "target_id": "doc_payment_batch",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_prod_batch"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_ho_ap_proc",
+        "edge_type": "HANDS_OFF_TO",
+        "source_id": "role_ap_clerk",
+        "target_id": "role_procurement",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_ho_ap_proc"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_ho_ap_site",
+        "edge_type": "HANDS_OFF_TO",
+        "source_id": "role_ap_clerk",
+        "target_id": "role_site_mgr",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_ho_ap_site"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_ho_ap_ctrl",
+        "edge_type": "HANDS_OFF_TO",
+        "source_id": "role_ap_clerk",
+        "target_id": "role_controller",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_ho_ap_ctrl"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      },
+      {
+        "id": "e_ho_ap_trs",
+        "edge_type": "HANDS_OFF_TO",
+        "source_id": "role_ap_clerk",
+        "target_id": "role_treasury",
+        "condition": null,
+        "attributes": {},
+        "evidence_refs": [
+          {
+            "evidence_id": null,
+            "source_type": "ground_truth",
+            "interview_id": null,
+            "turn_index": null,
+            "speaker_pseudonym": null,
+            "quote_text": "SYNTHETIC_GT:e_ho_ap_trs"
+          }
+        ],
+        "confidence": 1.0,
+        "status": "confirmed",
+        "extraction_model": null,
+        "prompt_version": null
+      }
+    ]
+  },
+  "personas": [
+    {
+      "persona_id": "sim_ap_clerk",
+      "role_id": "role_ap_clerk",
+      "role_label": "AP Clerk",
+      "preferred_language": "hinglish",
+      "known_node_ids": [
+        "role_ap_clerk",
+        "role_procurement",
+        "role_site_mgr",
+        "role_controller",
+        "tool_sap",
+        "tool_tickets",
+        "tool_email",
+        "doc_invoice",
+        "doc_po",
+        "doc_grn",
+        "step_01_receive_invoice",
+        "step_02_scan_ocr",
+        "step_03_check_vendor",
+        "step_05_check_duplicate",
+        "step_06_reject_duplicate",
+        "step_07_lookup_po",
+        "step_08_hold_missing_po",
+        "step_10_check_grn",
+        "step_12_three_way_match",
+        "step_13_auto_clear_variance",
+        "step_15_validate_tax",
+        "step_16_return_tax_fix",
+        "step_20_route_approval",
+        "step_22_post_erp",
+        "exc_missing_po",
+        "exc_price_mismatch",
+        "exc_duplicate_inv",
+        "exc_unknown_vendor",
+        "exc_grn_mismatch",
+        "exc_tax_mismatch",
+        "exc_high_value",
+        "rule_approval_threshold",
+        "rule_tacit_tolerance",
+        "rule_tacit_transporter"
+      ],
+      "tacit_node_ids": [
+        "step_13_auto_clear_variance",
+        "rule_tacit_tolerance",
+        "rule_tacit_transporter"
+      ],
+      "forgetfulness": 0.25,
+      "vagueness": 0.45,
+      "tangent_tendency": 0.25,
+      "contradiction_notes": [
+        "Believes the Finance Controller approval threshold is 50,000 INR."
+      ],
+      "sample_tangents": [
+        "Actually last Tuesday the SAP scanner jammed twice and IT took forever to reboot it.",
+        "Month-end coffee in the finance bay is the only thing keeping us alive honestly."
+      ]
+    },
+    {
+      "persona_id": "sim_procurement",
+      "role_id": "role_procurement",
+      "role_label": "Procurement Officer",
+      "preferred_language": "en",
+      "known_node_ids": [
+        "role_procurement",
+        "role_ap_clerk",
+        "tool_sap",
+        "tool_tickets",
+        "tool_email",
+        "doc_po",
+        "doc_vendor_form",
+        "step_04_onboard_vendor",
+        "step_09_retro_po",
+        "step_14_escalate_price",
+        "step_17_check_contract",
+        "exc_unknown_vendor",
+        "exc_missing_po",
+        "exc_price_mismatch",
+        "exc_expired_contract"
+      ],
+      "tacit_node_ids": [],
+      "forgetfulness": 0.2,
+      "vagueness": 0.3,
+      "tangent_tendency": 0.2,
+      "contradiction_notes": [
+        "Claims Procurement always issues retroactive POs within 24 hours, though logs show frequent multi-day delays."
+      ],
+      "sample_tangents": [
+        "Vendors keep emailing three different buyers with updated price sheets."
+      ]
+    },
+    {
+      "persona_id": "sim_site_mgr",
+      "role_id": "role_site_mgr",
+      "role_label": "Site Manager",
+      "preferred_language": "hinglish",
+      "known_node_ids": [
+        "role_site_mgr",
+        "role_ap_clerk",
+        "tool_email",
+        "doc_grn",
+        "step_11_chase_site_grn",
+        "exc_grn_mismatch",
+        "exc_missing_po",
+        "rule_tacit_transporter"
+      ],
+      "tacit_node_ids": [
+        "rule_tacit_transporter"
+      ],
+      "forgetfulness": 0.3,
+      "vagueness": 0.4,
+      "tangent_tendency": 0.3,
+      "contradiction_notes": [
+        "Says site delivery drivers never unload without a paper challan, yet often confirms GRNs days later over WhatsApp."
+      ],
+      "sample_tangents": [
+        "Out at the highway site the mobile network drops every afternoon so email barely loads."
+      ]
+    },
+    {
+      "persona_id": "sim_controller",
+      "role_id": "role_controller",
+      "role_label": "Finance Controller",
+      "preferred_language": "en",
+      "known_node_ids": [
+        "role_controller",
+        "role_ap_clerk",
+        "role_treasury",
+        "tool_sap",
+        "tool_email",
+        "step_19_flag_split_po",
+        "step_20_route_approval",
+        "step_21_controller_signoff",
+        "exc_high_value",
+        "exc_split_po",
+        "rule_approval_threshold",
+        "rule_tacit_monthend"
+      ],
+      "tacit_node_ids": [
+        "step_19_flag_split_po",
+        "exc_split_po",
+        "rule_tacit_monthend"
+      ],
+      "forgetfulness": 0.2,
+      "vagueness": 0.25,
+      "tangent_tendency": 0.15,
+      "contradiction_notes": [
+        "States the controller approval threshold was raised last quarter to 75,000 INR (contradicting the AP Clerk who says 50,000 INR)."
+      ],
+      "sample_tangents": [
+        "The quarterly audit team always asks for sign-off trails during board week."
+      ]
+    },
+    {
+      "persona_id": "sim_treasury",
+      "role_id": "role_treasury",
+      "role_label": "Treasury Analyst",
+      "preferred_language": "en",
+      "known_node_ids": [
+        "role_treasury",
+        "role_ap_clerk",
+        "role_controller",
+        "tool_sap",
+        "tool_email",
+        "doc_payment_batch",
+        "step_18_verify_bank_change",
+        "step_23_build_payment_batch",
+        "step_24_release_payment",
+        "step_25_reconcile_ledger",
+        "exc_bank_change",
+        "rule_bank_callback"
+      ],
+      "tacit_node_ids": [],
+      "forgetfulness": 0.15,
+      "vagueness": 0.2,
+      "tangent_tendency": 0.15,
+      "contradiction_notes": [],
+      "sample_tangents": [
+        "NEFT cutoff times on bank holidays always compress Friday payment runs."
+      ]
+    }
+  ],
+  "metadata": {
+    "step_count": 25,
+    "exception_count": 10,
+    "role_count": 5,
+    "tool_count": 3,
+    "tacit_count": 6
+  }
+}
