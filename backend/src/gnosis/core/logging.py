@@ -50,8 +50,8 @@ _SENSITIVE_KEY_TOKENS = frozenset(
 _SECRET_PATTERNS: tuple[re.Pattern[str], ...] = (
     # Bearer tokens & JWTs
     re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._\-+/=]+"),
-    # URLs with embedded credentials: scheme://user:password@host
-    re.compile(r"([a-zA-Z][a-zA-Z0-9+.\-]*://[^:/@\s]+:)[^@\s]+(@)"),
+    # URLs with embedded user/password credentials
+    re.compile(r"([a-zA-Z][a-zA-Z0-9+.\-]*://[^:/@\s]+:)[^@\s]+(@)"),  # pragma: allowlist secret
     # Common API key prefixes (Groq, OpenAI/sk-, Google AIza, GitHub ghp_/github_pat_)
     re.compile(r"\b(?:gsk|sk|ghp)_[A-Za-z0-9_\-]{12,}\b"),
     re.compile(r"\bAIza[0-9A-Za-z\-_]{20,}\b"),
@@ -95,8 +95,20 @@ _STANDARD_RECORD_ATTRS = frozenset(
 )
 
 
+_SAFE_METRIC_KEYS = frozenset(
+    {
+        "llm_first_token_ms",
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+    }
+)
+
+
 def _is_sensitive_key(key: str) -> bool:
     normalized = key.lower().strip()
+    if normalized in _SAFE_METRIC_KEYS:
+        return False
     if normalized in _SENSITIVE_KEY_TOKENS:
         return True
     sensitive_parts = ("password", "secret", "token", "api_key", "transcript")

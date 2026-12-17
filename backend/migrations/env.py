@@ -12,6 +12,8 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from gnosis.core.config import get_settings
+from gnosis.evidence import models as _evidence_models  # noqa: F401
+from gnosis.interview import models as _interview_models  # noqa: F401
 from gnosis.jobs import models as _jobs_models  # noqa: F401
 from gnosis.tenancy.models import Base
 
@@ -96,6 +98,9 @@ def do_run_migrations(connection: Connection) -> None:
                     'GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO %I',
                     u
                 );
+                IF to_regclass('public.evidence') IS NOT NULL THEN
+                    EXECUTE format('REVOKE UPDATE ON TABLE evidence FROM %I', u);
+                END IF;
             END
             $$;
             """

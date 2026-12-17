@@ -21,6 +21,16 @@ All external libraries and container base images are checked before adoption per
 | `httpx` | `0.29.0` | BSD-3-Clause | ASGI/HTTP test client (dev) | Active |
 | `pip-audit` | `2.10.1` | Apache-2.0 | Python vulnerability scanner (dev) | Active |
 | `detect-secrets` | `1.5.0` | Apache-2.0 | Pre-commit secret scanner (dev) | Active |
+| `groq` | `1.7.0` | Apache-2.0 | Primary hosted LLM SDK (Phase 1) | Active |
+| `google-genai` | `3.11.1` | Apache-2.0 | Gemini LLM adapter SDK (Phase 1) | Active |
+| `faster-whisper` | `1.2.1` | MIT | Local CPU/CUDA Whisper ASR (Phase 1) | Active |
+| `mlx-whisper` | `0.4.3` | MIT | Apple Silicon Metal Whisper ASR (Phase 1, macOS arm64 only) | Active |
+| `silero-vad` | `6.3` | MIT | Local ONNX Voice Activity Detection (Phase 1) | Active |
+| `kokoro-onnx` | `0.6.1` | MIT (package) / Apache-2.0 (model weights) | Local Hindi/English TTS wrapper (Phase 1) | Active |
+| `espeakng-loader` / `phonemizer` | `0.2.4` / `3.6.0` | GPL-3.0-or-later | Phonemizer runtime dependency of `kokoro-onnx` | Active (note GPL-3.0 boundary for distribution) |
+| `onnxruntime` | `1.32.0` | MIT | ONNX inference runtime for VAD & TTS | Active |
+| `numpy` | `2.5.5` | BSD-3-Clause | PCM audio array processing | Active |
+| `torch` | `2.15.0` | BSD-3-Clause | Tensor wrapper required by `silero-vad` | Active |
 
 ## Frontend (Node / npm, verified from `node_modules/*/package.json`)
 

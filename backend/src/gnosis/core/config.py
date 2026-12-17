@@ -31,7 +31,8 @@ class Settings(BaseSettings):
     )
 
     database_url: str = (
-        "postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis"
+        "postgresql+asyncpg://gnosis_app:"
+        "gnosis_local_dev_app_pw@postgres:5432/gnosis"  # pragma: allowlist secret
     )
     migration_database_url: str | None = None
     db_connect_timeout_seconds: float = Field(default=5.0, gt=0.0, le=60.0)
@@ -52,8 +53,35 @@ class Settings(BaseSettings):
     privacy_min_group_size: int = Field(default=5, ge=1, le=100)
 
     llm_primary_provider: Literal["groq", "gemini", "local"] = "groq"
+    llm_model_groq: str = "qwen/qwen3.8-27b"
+    llm_model_gemini: str = "gemini-2.5-flash"
+    llm_model_local: str = "llama3.2:3b"
+    llm_local_base_url: str = "http://localhost:11434/v1"
+    llm_timeout_seconds: float = Field(default=20.0, gt=0.0, le=120.0)
+    llm_tenant_budget_usd: float = Field(default=5.0, gt=0.0, le=10000.0)
     groq_api_key: SecretStr | None = None
     gemini_api_key: SecretStr | None = None
+
+    asr_provider: Literal["faster_whisper", "mlx_whisper"] = "faster_whisper"
+    asr_model: str = "small"
+    asr_device: Literal["auto", "cpu", "cuda"] = "cpu"
+    asr_compute_type: str = "int8"
+    asr_timeout_seconds: float = Field(default=30.0, gt=0.0, le=120.0)
+
+    tts_provider: Literal["kokoro"] = "kokoro"
+    tts_kokoro_voice_en: str = "af_heart"
+    tts_kokoro_voice_hi: str = "hf_alpha"
+    tts_kokoro_model_path: str = ".cache/gnosis/models/kokoro/kokoro-v1.0.onnx"
+    tts_kokoro_voices_path: str = ".cache/gnosis/models/kokoro/voices-v1.0.bin"
+    tts_timeout_seconds: float = Field(default=20.0, gt=0.0, le=120.0)
+
+    vad_provider: Literal["silero"] = "silero"
+    vad_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
+    vad_silence_ms: int = Field(default=1800, ge=200, le=10000)
+    vad_min_speech_ms: int = Field(default=300, ge=100, le=5000)
+
+    voice_preload: bool = False
+    voice_queue_maxsize: int = Field(default=128, ge=8, le=2048)
 
     @model_validator(mode="after")
     def _validate_and_resolve(self) -> Settings:

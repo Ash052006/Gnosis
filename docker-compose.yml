@@ -51,6 +51,7 @@ services:
       start_period: 10s
 
   migrate:
+    image: gnosis-backend:local
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -58,8 +59,8 @@ services:
     command: ["alembic", "upgrade", "head"]
     environment:
       GNOSIS_ENV: ${GNOSIS_ENV:-development}
-      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}
-      GNOSIS_MIGRATION_DATABASE_URL: ${GNOSIS_MIGRATION_DATABASE_URL:-postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@postgres:5432/gnosis}
+      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}  # pragma: allowlist secret  # pragma: allowlist secret
+      GNOSIS_MIGRATION_DATABASE_URL: ${GNOSIS_MIGRATION_DATABASE_URL:-postgresql+asyncpg://gnosis_admin:gnosis_local_dev_admin_pw@postgres:5432/gnosis}  # pragma: allowlist secret
       GNOSIS_APP_DB_USER: ${GNOSIS_APP_DB_USER:-gnosis_app}
       GNOSIS_APP_DB_PASSWORD: ${GNOSIS_APP_DB_PASSWORD:-gnosis_local_dev_app_pw}
     depends_on:
@@ -67,6 +68,7 @@ services:
         condition: service_healthy
 
   backend:
+    image: gnosis-backend:local
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -78,7 +80,7 @@ services:
       GNOSIS_API_HOST: ${GNOSIS_API_HOST:-0.0.0.0}
       GNOSIS_API_PORT: ${GNOSIS_API_PORT:-8000}
       GNOSIS_CORS_ORIGINS: ${GNOSIS_CORS_ORIGINS:-["http://localhost:5173","http://localhost:3000"]}
-      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}
+      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}  # pragma: allowlist secret
       GNOSIS_DB_CONNECT_TIMEOUT_SECONDS: ${GNOSIS_DB_CONNECT_TIMEOUT_SECONDS:-5.0}
       GNOSIS_REDIS_URL: ${GNOSIS_REDIS_URL:-redis://redis:6379/0}
       GNOSIS_REDIS_TIMEOUT_SECONDS: ${GNOSIS_REDIS_TIMEOUT_SECONDS:-3.0}
@@ -90,6 +92,8 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ports:
       - "${GNOSIS_API_PORT:-8000}:8000"
+    volumes:
+      - ./.cache/gnosis/models:/app/.cache/gnosis/models:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -111,6 +115,7 @@ services:
       start_period: 10s
 
   worker:
+    image: gnosis-backend:local
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -120,7 +125,7 @@ services:
       GNOSIS_ENV: ${GNOSIS_ENV:-development}
       GNOSIS_LOG_LEVEL: ${GNOSIS_LOG_LEVEL:-INFO}
       GNOSIS_LOG_JSON: ${GNOSIS_LOG_JSON:-true}
-      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}
+      GNOSIS_DATABASE_URL: ${GNOSIS_DATABASE_URL:-postgresql+asyncpg://gnosis_app:gnosis_local_dev_app_pw@postgres:5432/gnosis}  # pragma: allowlist secret
       GNOSIS_DB_CONNECT_TIMEOUT_SECONDS: ${GNOSIS_DB_CONNECT_TIMEOUT_SECONDS:-5.0}
       GNOSIS_WORKER_POLL_INTERVAL_SECONDS: ${GNOSIS_WORKER_POLL_INTERVAL_SECONDS:-1.0}
       GNOSIS_WORKER_MAX_ATTEMPTS: ${GNOSIS_WORKER_MAX_ATTEMPTS:-5}

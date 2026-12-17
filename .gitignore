@@ -29,6 +29,10 @@ build/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
+
+# Model cache
+.cache/
 
 # Docker / local volumes
 .pgdata/

@@ -11,15 +11,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 
 from gnosis import __version__
-from gnosis.api.routes import health
+from gnosis.api.routes import health, interviews, ws_interview
 from gnosis.core.config import Settings, get_settings
 from gnosis.core.logging import configure_logging
+from gnosis.interview.dialogue import DialogueManager
+from gnosis.llm.budget import TenantBudgetGuard
+from gnosis.llm.registry import create_llm_provider
 from gnosis.tenancy.db import create_engine, create_session_factory
+from gnosis.voice.registry import (
+    VoiceProviderBundle,
+    create_voice_providers,
+    warmup_voice_providers,
+)
 
 logger = logging.getLogger(__name__)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    voice_bundle: VoiceProviderBundle | None = None,
+    dialogue_manager: DialogueManager | None = None,
+) -> FastAPI:
     """Create and configure a Gnosis FastAPI application instance."""
     resolved_settings = settings or get_settings()
     configure_logging(
@@ -38,10 +51,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             decode_responses=True,
         )
 
+        budget_guard = TenantBudgetGuard(budget_usd=resolved_settings.llm_tenant_budget_usd)
+        llm_provider = create_llm_provider(resolved_settings, budget_guard=budget_guard)
+        resolved_voice = voice_bundle or create_voice_providers(resolved_settings)
+        resolved_dialogue = dialogue_manager or DialogueManager(
+            llm=llm_provider,
+            llm_timeout_seconds=resolved_settings.llm_timeout_seconds,
+        )
+
+        if resolved_settings.voice_preload and voice_bundle is None:
+            await warmup_voice_providers(resolved_voice)
+
         app.state.settings = resolved_settings
         app.state.engine = engine
         app.state.session_factory = session_factory
         app.state.redis_client = redis_client
+        app.state.budget_guard = budget_guard
+        app.state.llm_provider = llm_provider
+        app.state.voice_bundle = resolved_voice
+        app.state.dialogue_manager = resolved_dialogue
 
         logger.info("Gnosis API initialized", extra={"env": resolved_settings.env})
         try:
@@ -66,4 +94,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.include_router(health.router)
+    app.include_router(interviews.router)
+    app.include_router(ws_interview.router)
     return app
