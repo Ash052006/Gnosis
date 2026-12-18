@@ -45,70 +45,99 @@ _VAGUE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bmost of the time\b", re.IGNORECASE),
     re.compile(r"\bsometimes\b", re.IGNORECASE),
     re.compile(r"\bgenerally\b", re.IGNORECASE),
+    # Hinglish & Devanagari Hindi vague hedging cues
+    re.compile(r"\bkabhi[- ]?kabhi\b", re.IGNORECASE),
+    re.compile(r"\bdekhna padta\b", re.IGNORECASE),
+    re.compile(r"\bdepend karta\b", re.IGNORECASE),
+    re.compile(r"\balag hota\b", re.IGNORECASE),
+    re.compile(r"\bzyadatar\b", re.IGNORECASE),
+    re.compile(r"\baam taur\b", re.IGNORECASE),
+    re.compile(r"\baksar\b", re.IGNORECASE),
+    re.compile(r"\bthoda bahut\b", re.IGNORECASE),
+    re.compile(r"कभी[- ]?कभी"),
+    re.compile(r"देखना पड़ता"),
+    re.compile(r"अलग होता"),
+    re.compile(r"(?:ज़्यादातर|ज्यादातर)"),
+    re.compile(r"अक्सर"),
 )
 
 _THRESHOLD_NUMBER_RE = re.compile(
-    r"(?:\b\d[\d,]*(?:\.\d+)?\s*(?:%|inr|rs|rupees|usd|\$|hours?|hrs?|days?|mins?|minutes?)\b"
-    r"|(?:₹|\$)\s*\d[\d,]*)",
+    r"(?:\b\d[\d,]*(?:\.\d+)?\s*"
+    r"(?:%|inr|rs|rupees|rupaye|lakh|lac|crore|hazar|hazaar|usd|\$|hours?|hrs?|ghante|days?|din|mins?|minutes?)\b"
+    r"|(?:₹|\$)\s*\d[\d,]*"
+    r"|\d+\s*(?:हज़ार|हजार|लाख|करोड़|रुपये|घंटे|दिन|%))",
     re.IGNORECASE,
 )
 
 _EXCEPTION_SIGNAL_RE = re.compile(
-    r"\b(missing|mismatch|duplicate|unknown|expired|invalid|error|wrong|late|delayed|"
-    r"hold|reject|fail|discrepancy|fraud|split|exception|short delivery)\b",
+    r"(?:\b(?:missing|mismatch|duplicate|unknown|expired|invalid|error|wrong|late|delayed|"
+    r"hold|reject|fail|discrepancy|fraud|split|exception|short delivery|"
+    r"galti|galat|nahi mila|nahin mila|nahi aaya|nahin aaya|ruka|roka|atak|deri|bina po)\b"
+    r"|गलती|गलत|नहीं मिला|नहीं आया|रुका|रोका|देरी)",
     re.IGNORECASE,
 )
 
 _HANDLER_SIGNAL_RE = re.compile(
-    r"\b(resolve|put .* on hold|hold|reject|escalate|open .* ticket|email|call|callback|"
-    r"chase|verify|auto-post|clear|return|request|flag|approve|onboard)\b",
+    r"(?:\b(?:put .* on hold|hold|reject|escalate|open .* ticket|ticket|email|mail|call|"
+    r"callback|chase|verify|auto-post|clear|return|request|flag|approve|onboard|block|freeze|park|"
+    r"rokte|rok dete|hold pe|bhej dete|ticket raise|call karte|mail karte|email bhejte|"
+    r"verify karte|puchhte|escalate karte)\b"
+    r"|रोकते|रोक देते|भेज देते|टिकट|मेल करते|कॉल करते|जांच करते)",
     re.IGNORECASE,
 )
 
 _HANDOFF_SIGNAL_RE = re.compile(
-    r"\b(hand off|handoff|send to|route|escalate|forward|wait on|approve|approval|"
-    r"pass to|chase)\b",
+    r"(?:\b(?:hand off|handoff|send to|route|escalate|forward|wait on|approve|approval|"
+    r"pass to|chase|bhejte|bhej dete|forward karte|approve karte|aage bhej)\b"
+    r"|भेजते|भेज देते|आगे भेज)",
     re.IGNORECASE,
 )
 
 _RECIPIENT_SIGNAL_RE = re.compile(
-    r"\b(manager|controller|procurement|treasury|clerk|buyer|site lead|finance|"
-    r"cfo|vendor|team|owner|approver)\b",
+    r"(?:\b(?:manager|controller|procurement|treasury|clerk|buyer|site lead|finance|"
+    r"cfo|vendor|team|owner|approver|sir|boss|bhaiya|head|lead|accounts)\b"
+    r"|मैनेजर|अकाउंट्स|टीम)",
     re.IGNORECASE,
 )
 
 _RULE_SIGNAL_RE = re.compile(
-    r"\b(rule|policy|threshold|limit|tolerance|approval|sign-off|signoff|freeze|"
-    r"above|under|over|more than|less than|callback)\b",
+    r"(?:\b(?:rule|policy|threshold|limit|tolerance|approval|sign-off|signoff|freeze|"
+    r"above|under|over|more than|less than|callback|niyam|seema|seemaa|slab|adhikar)\b"
+    r"|नियम|सीमा|मंजूरी)",
     re.IGNORECASE,
 )
 
 _STEP_SIGNAL_RE = re.compile(
-    r"\b(receive|scan|index|verify|check|lookup|match|validate|route|approve|"
-    r"post|prepare|release|reconcile|onboard|chase|collect|build|execute)\b",
+    r"(?:\b(?:receive|scan|index|verify|check|lookup|match|validate|route|approve|"
+    r"post|prepare|release|reconcile|onboard|chase|collect|build|execute|"
+    r"aata hai|check karte|match karte|entry karte|post karte|scan karte|chadhate)\b"
+    r"|चेक करते|एंट्री करते|मैच करते)",
     re.IGNORECASE,
 )
 
 _TOOL_SIGNAL_RE = re.compile(
-    r"\b(sap|erp|jira|ticket|ticketing|portal|email|outlook|whatsapp|excel|spreadsheet)\b",
+    r"(?:\b(?:sap|erp|jira|ticket|ticketing|portal|email|outlook|whatsapp|excel|"
+    r"spreadsheet|tally)\b|व्हाट्सऐप|एक्सेल|टैली)",
     re.IGNORECASE,
 )
 
 _DOC_SIGNAL_RE = re.compile(
-    r"\b(invoice|bill|po|purchase order|grn|goods receipt|kyc|challan|contract|"
-    r"rate card|payment batch|bank file|tax invoice)\b",
+    r"(?:\b(?:invoice|bill|po|purchase order|grn|goods receipt|kyc|challan|contract|"
+    r"rate card|payment batch|bank file|tax invoice|parchi)\b|बिल|पर्ची|चिट्ठी)",
     re.IGNORECASE,
 )
 
 _WORKAROUND_SIGNAL_RE = re.compile(
-    r"\b(workaround|shortcut|informal|whatsapp|verbal|bypass|auto-post|tolerance|"
-    r"month-end|unwritten|fast-track|fast track)\b",
+    r"(?:\b(?:workaround|shortcut|informal|whatsapp|verbal|bypass|auto-post|tolerance|"
+    r"month-end|unwritten|fast-track|fast track|jugaad|jugad|adjustment)\b|जुगाड़)",
     re.IGNORECASE,
 )
 
 _VOLUME_TIMING_SIGNAL_RE = re.compile(
-    r"\b(\d+\s*(?:invoices?|cases?|hours?|hrs?|days?|minutes?|mins?|weekly|daily|monthly)|"
-    r"per day|per week|per month|sla|turnaround|cutoff|end of month|friday)\b",
+    r"(?:\b(?:\d+\s*(?:invoices?|cases?|hours?|hrs?|ghante|days?|din|minutes?|mins?|"
+    r"weekly|daily|monthly|roz|hafta|mahina)|"
+    r"per day|per week|per month|sla|turnaround|cutoff|end of month|friday)\b"
+    r"|रोज़|हफ्ते|महीने)",
     re.IGNORECASE,
 )
 
@@ -238,6 +267,18 @@ def _mark_probed(items: list[DiscoveredItem], target_label: str | None) -> None:
             return
 
 
+def _has_vague_phrase(text: str) -> bool:
+    """Return True when the utterance contains unresolved hedging without a concrete threshold."""
+    if _THRESHOLD_NUMBER_RE.search(text):
+        return False
+    return any(pat.search(text) is not None for pat in _VAGUE_PATTERNS)
+
+
+def _has_substantive_handler(text: str) -> bool:
+    """Require an explicit handling mechanism (not just vague filler) to resolve an exception."""
+    return bool(_HANDLER_SIGNAL_RE.search(text)) and not _has_vague_phrase(text)
+
+
 def update_coverage_from_utterance(
     state: CoverageState,
     user_text: str,
@@ -254,17 +295,18 @@ def update_coverage_from_utterance(
     last_gap = next_cov.last_gap
     active_topic = last_gap.topic if last_gap else "role_and_scope"
 
-    # Resolve pending probe if this reply answered it.
+    # Resolve pending probe only when the answer actually supplies the concrete detail.
     if last_gap is not None:
         next_cov.topic_turns[active_topic] = next_cov.topic_turns.get(active_topic, 0) + 1
         if last_gap.gap_kind == GapKind.VAGUE_PHRASE and next_cov.unresolved_vague_phrases:
-            next_cov.unresolved_vague_phrases.clear()
+            if not _has_vague_phrase(text) or _THRESHOLD_NUMBER_RE.search(text):
+                next_cov.unresolved_vague_phrases.clear()
         elif last_gap.gap_kind == GapKind.EXCEPTION_NO_HANDLER:
-            has_handler = bool(_HANDLER_SIGNAL_RE.search(text))
+            has_handler = _has_substantive_handler(text)
             for item in next_cov.exceptions:
                 if item.label == last_gap.target_label:
                     item.probed = True
-                    if has_handler or len(text.split()) >= 5:
+                    if has_handler:
                         item.has_detail = True
                         item.status = CoverageStatus.COVERED
         elif last_gap.gap_kind == GapKind.RULE_NO_THRESHOLD:
@@ -272,7 +314,7 @@ def update_coverage_from_utterance(
             for item in next_cov.rules:
                 if item.label == last_gap.target_label:
                     item.probed = True
-                    if has_thresh or len(text.split()) >= 5:
+                    if has_thresh:
                         item.has_detail = True
                         item.status = CoverageStatus.COVERED
         elif last_gap.gap_kind == GapKind.HANDOFF_NO_RECIPIENT:
@@ -280,7 +322,7 @@ def update_coverage_from_utterance(
             for item in next_cov.handoffs:
                 if item.label == last_gap.target_label:
                     item.probed = True
-                    if has_recip or len(text.split()) >= 4:
+                    if has_recip:
                         item.has_detail = True
                         item.status = CoverageStatus.COVERED
         elif last_gap.gap_kind == GapKind.STEP_NO_EXCEPTIONS:
@@ -326,14 +368,18 @@ def update_coverage_from_utterance(
 
     exc_matches = _EXCEPTION_SIGNAL_RE.findall(text)
     if exc_matches:
-        has_handler = bool(_HANDLER_SIGNAL_RE.search(text))
+        has_handler = _has_substantive_handler(text)
         for exc_kw in dict.fromkeys(e.lower() for e in exc_matches[:4]):
             _upsert_item(next_cov.exceptions, exc_kw, has_detail=has_handler)
+        exc_turns = next_cov.topic_turns.get("exceptions", 0)
+        ready_to_close_exc = (
+            has_handler
+            and active_topic == "exceptions"
+            and (max_probes_per_topic <= 1 or exc_turns >= 2)
+        )
         if next_cov.topic_status["exceptions"] != CoverageStatus.SKIPPED:
             next_cov.topic_status["exceptions"] = (
-                CoverageStatus.COVERED
-                if has_handler and active_topic == "exceptions"
-                else CoverageStatus.PARTIAL
+                CoverageStatus.COVERED if ready_to_close_exc else CoverageStatus.PARTIAL
             )
         next_cov.captured_facts.append(text[:140])
         next_cov.facts_since_paraphrase += 1
@@ -367,8 +413,12 @@ def update_coverage_from_utterance(
             next_cov.topic_status["inputs_and_outputs"] = CoverageStatus.COVERED
         next_cov.facts_since_paraphrase += 1
 
-    if _WORKAROUND_SIGNAL_RE.search(text):
-        next_cov.topic_status["workarounds"] = CoverageStatus.COVERED
+    if _WORKAROUND_SIGNAL_RE.search(text) and (
+        next_cov.topic_status["workarounds"] != CoverageStatus.SKIPPED
+    ):
+        next_cov.topic_status["workarounds"] = (
+            CoverageStatus.COVERED if active_topic == "workarounds" else CoverageStatus.PARTIAL
+        )
         next_cov.captured_facts.append(text[:140])
         next_cov.facts_since_paraphrase += 1
 

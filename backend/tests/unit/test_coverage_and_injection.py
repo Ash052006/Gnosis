@@ -192,3 +192,104 @@ async def test_coverage_dialogue_honors_skip_and_closes_with_summary() -> None:
     )
     assert s2.ended is True
     assert "thank you" in s2.agent_text.lower()
+
+
+def test_hindi_and_hinglish_vague_thresholds_and_exceptions() -> None:
+    policy = DialoguePolicy(probing_depth="standard", enable_paraphrase=False)
+
+    # Hinglish hedging triggers PROBE_VAGUE
+    cov_hinglish = CoverageState(questions_asked=1)
+    cov_hinglish = update_coverage_from_utterance(
+        cov_hinglish,
+        "Kabhi kabhi invoice check karke dekhna padta hai.",
+        max_probes_per_topic=policy.max_probes_per_topic,
+    )
+    gap_h = select_next_gap(cov_hinglish, policy)
+    assert gap_h.gap_kind == GapKind.VAGUE_PHRASE
+
+    # Devanagari Hindi hedging triggers PROBE_VAGUE
+    cov_hi = CoverageState(questions_asked=1)
+    cov_hi = update_coverage_from_utterance(
+        cov_hi,
+        "अक्सर मामला अलग होता है जब बिल आता है।",
+        max_probes_per_topic=policy.max_probes_per_topic,
+    )
+    gap_hi = select_next_gap(cov_hi, policy)
+    assert gap_hi.gap_kind == GapKind.VAGUE_PHRASE
+
+    # Hinglish/Hindi numeric threshold ('50 hazar' / '2 लाख') resolves rule detail
+    cov_thresh = CoverageState(questions_asked=2)
+    cov_thresh = update_coverage_from_utterance(
+        cov_thresh,
+        "Niyam yeh hai ki 50 hazar se upar manager approval lagta hai.",
+        max_probes_per_topic=policy.max_probes_per_topic,
+    )
+    assert cov_thresh.rules
+    assert cov_thresh.rules[0].has_detail is True
+    assert cov_thresh.topic_status["decisions_and_thresholds"] == CoverageStatus.COVERED
+
+
+def test_filler_replies_do_not_falsely_resolve_gaps_or_workarounds() -> None:
+    policy = DialoguePolicy(probing_depth="standard", enable_paraphrase=False)
+
+    # 5-word filler must NOT clear EXCEPTION_NO_HANDLER
+    cov = CoverageState(questions_asked=2)
+    cov = update_coverage_from_utterance(cov, "Missing PO comes up frequently.")
+    cov.last_gap = select_next_gap(cov, policy)
+    assert cov.last_gap.gap_kind == GapKind.EXCEPTION_NO_HANDLER
+
+    cov_after_filler = update_coverage_from_utterance(
+        cov,
+        "Usually it depends on the day.",
+        max_probes_per_topic=policy.max_probes_per_topic,
+    )
+    assert cov_after_filler.exceptions[0].has_detail is False
+
+    # Incidental workaround mention on 'steps' stays PARTIAL rather than jumping to COVERED
+    cov_incidental = CoverageState(questions_asked=1)
+    cov_incidental.last_gap = select_next_gap(
+        cov_incidental,
+        DialoguePolicy(topic_order=["steps", "workarounds"]),
+    )
+    cov_incidental = update_coverage_from_utterance(
+        cov_incidental,
+        "I receive bills, check PO, and ping buyers on WhatsApp if needed.",
+        max_probes_per_topic=2,
+    )
+    assert cov_incidental.topic_status["workarounds"] == CoverageStatus.PARTIAL
+
+    # First exceptions turn stays PARTIAL when probing_depth > shallow so MISSING_LATE_WRONG fires
+    cov_exc = CoverageState(questions_asked=2)
+    cov_exc = update_coverage_from_utterance(
+        cov_exc,
+        "We hit missing PO and hold the bill until buyer confirms.",
+        max_probes_per_topic=2,
+    )
+    cov_exc.last_gap = select_next_gap(
+        cov_exc,
+        DialoguePolicy(
+            topic_order=["exceptions"], probing_depth="standard", enable_paraphrase=False
+        ),
+    )
+    assert cov_exc.last_gap.topic == "exceptions"
+
+
+async def test_coverage_templates_render_in_hinglish_and_hindi() -> None:
+    dm = DialogueManager(llm=None, strategy="coverage")
+    tid = uuid.uuid4()
+
+    hinglish_res = await dm.next_turn(
+        None,
+        DialogueState(language="hinglish"),
+        tenant_id=tid,
+        action="start",
+    )
+    assert "aapka role kya hai" in hinglish_res.agent_text.lower()
+
+    hindi_res = await dm.next_turn(
+        None,
+        DialogueState(language="hi"),
+        tenant_id=tid,
+        action="start",
+    )
+    assert "आपकी भूमिका" in hindi_res.agent_text

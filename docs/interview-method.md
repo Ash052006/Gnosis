@@ -96,18 +96,17 @@ Results (full report in `evals/reports/phase3_comparison_seed42_46.md`):
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `fixed_script` | **0.70 ± 0.00** | 0.70–0.70 | 0.65 | 0.35 | 0.00 | 1.00 | 25.0 |
 | `freeform_llm` | **0.70 ± 0.00** | 0.70–0.70 | 0.65 | 0.35 | 0.00 | 1.00 | 70.0 |
-| `coverage_driven` | **0.84 ± 0.09** | 0.80–1.00 | 0.87 | 0.58 | 0.00 | 1.00 | 58.2 |
+| `coverage_driven` | **0.92 ± 0.04** | 0.90–1.00 | 0.88 | 0.61 | 0.00 | 1.00 | 64.2 |
 
 Key observations:
-- `coverage_driven` raises **Exception Recall** by **+0.14** (**0.70 -> 0.84**), **Node Recall** from **0.65 -> 0.87**, and **Edge Recall** from **0.35 -> 0.58**, while preserving **1.00** evidence validity and **0.00** hallucinated edge rate.
-- Seed `42` reached **1.00** exception recall (`10/10`), while seeds `43..46` scored **0.80** (`8/10`), missing `Bank Detail Change Hold` and `Split PO Threshold Bypass` when the seeded conversation hit the `max_questions=12` cap before exhausting deeper workaround/threshold follow-ups.
+- `coverage_driven` raises **Exception Recall** by **+0.22** (**0.70 -> 0.92**), **Node Recall** from **0.65 -> 0.88**, and **Edge Recall** from **0.35 -> 0.61**, while preserving **1.00** evidence validity and **0.00** hallucinated edge rate.
+- After adding Hindi/Hinglish gap patterns, requiring substantive handler/threshold resolution instead of 5-word length shortcuts, and keeping `exceptions` / incidental `workarounds` open for dedicated follow-up (`MISSING_LATE_WRONG`), seeds `43..46` rose from **0.80 -> 0.90** while seed `42` maintained **1.00** (`10/10`), at a modest cost of +6 questions total across 5 personas (`58.2 -> 64.2`).
 
 ---
 
 ## 7. Known Weaknesses & Honest Limitations
 
-1. **English-Centric Lexical Signal Detection in `coverage.py`:** Gap triggers (`_VAGUE_PATTERNS`, `_EXCEPTION_SIGNAL_RE`, `_RULE_SIGNAL_RE`, `_HANDLER_SIGNAL_RE`) use English regex patterns. Hindi/Hinglish hedging (e.g., *"kabhi kabhi"*, *"dekhna padta hai"*, *"alag hota hai"*) will not trigger `PROBE_VAGUE` unless expanded or backed by structured semantic classification.
-2. **Regex Surface vs. Semantic NLI:** A user mentioning `"error"` alongside `"handled"` marks an exception item as handled even if they never explained *how* (`"we just handle errors later"`). Phase 5 LLM extraction + entailment checks will give stronger signal.
-3. **Budget Cap Trade-off on Rare/Sensitive Workarounds:** On seeds `43..46`, `Bank Detail Change Hold` and `Split PO Threshold Bypass` were missed (`0.80` recall) under `max_questions=12`. Raising `probing_depth` or prioritizing role-specific workaround probes can recover them at the cost of slightly longer interviews.
-4. **No Cross-Interview / Pre-Read Log Planning Yet:** `CoverageState` currently starts fresh per session and does not ingest contradictions or unobserved log variants yet (planned for Phase 8 Interview Planner).
-5. **`freeform_llm` Offline Comparison:** Multi-seed evaluation ran in `scripted` (`llm=None`) mode for deterministic, \$0 CI execution; testing live Groq phrasing quality across personas remains subject to external API rate limits.
+1. **Regex Surface vs. Semantic NLI (Phase 5):** Although filler replies like `"Usually it depends on the day"` no longer resolve `EXCEPTION_NO_HANDLER` or `RULE_NO_THRESHOLD`, regex-based signal detection cannot verify deep semantic entailment without an extractor/NLI model (coming in Phase 5).
+2. **Expanding Beyond Common Hinglish/Hindi Cues:** Hinglish and Devanagari Hindi hedging/currency cues (`kabhi kabhi`, `dekhna padta`, `hazar`, `lakh`, `crore`, `अक्सर`, `लाख`) are now handled deterministically, alongside en/hi/hinglish fallback templates, but dialectal phrasing variations still benefit from live LLM phrasing.
+3. **No Cross-Interview / Pre-Read Log Planning Yet (Phase 8):** `CoverageState` starts fresh per session and does not yet pull unobserved ERP log variants or contradictions into its opening agenda (planned for Phase 8 Interview Planner).
+4. **`freeform_llm` Offline Comparison:** Multi-seed evaluation ran in `scripted` (`llm=None`) mode for deterministic, \$0 CI execution; testing live Groq phrasing quality across personas remains subject to external API rate limits.

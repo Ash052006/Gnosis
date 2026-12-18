@@ -164,12 +164,32 @@ def _passes_safety_guard(text: str) -> bool:
     return _FORBIDDEN_OUTPUT_RE.search(text) is None
 
 
+def _normalize_lang(language: str) -> Literal["en", "hi", "hinglish"]:
+    if language == "hinglish":
+        return "hinglish"
+    if language.startswith("hi"):
+        return "hi"
+    return "en"
+
+
 def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
-    """Deterministic, safe phrasing template for any QuestionGap."""
+    """Deterministic, safe phrasing template for any QuestionGap in en/hi/hinglish."""
     proc = state.process_name.replace("_", " ")
+    lang = _normalize_lang(state.language)
+
     if gap.technique == InterviewTechnique.SUMMARY_CLOSE:
         facts = state.coverage.captured_facts[-3:]
         summary = "; ".join(facts) if facts else f"your {proc} workflow"
+        if lang == "hinglish":
+            return (
+                f"Thank you itna clearly explain karne ke liye ({summary}). "
+                "Aaj ke saare main steps aur exceptions cover ho gaye hain."
+            )
+        if lang == "hi":
+            return (
+                f"इतनी स्पष्ट जानकारी साझा करने के लिए धन्यवाद ({summary})। "
+                "आज के मुख्य चरण और अपवाद पूरे हो गए हैं।"
+            )
         return (
             f"Thank you so much for walking me through {summary}. "
             "That covers everything we needed today—your input really helps map how things "
@@ -178,6 +198,16 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.technique == InterviewTechnique.PARAPHRASE_CONFIRM:
         recent = state.coverage.captured_facts[-1] if state.coverage.captured_facts else proc
+        if lang == "hinglish":
+            return (
+                f"Confirm karne ke liye: aapne bataya '{recent[:140]}'. "
+                "Kya yeh bilkul sahi hai ya koi important exception miss ho gaya?"
+            )
+        if lang == "hi":
+            return (
+                f"पुष्टि करने के लिए: आपने बताया '{recent[:140]}'। "
+                "क्या मैंने सही समझा या कोई ज़रूरी अपवाद छूट गया?"
+            )
         return (
             f"Just to make sure I understood correctly: you mentioned '{recent[:140]}'. "
             "Did I get that right, or is there an important exception I missed?"
@@ -185,6 +215,16 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.technique == InterviewTechnique.PROBE_VAGUE:
         phrase = gap.target_label or "usually"
+        if lang == "hinglish":
+            return (
+                f"Aapne '{phrase}' kaha—ek recent specific example de sakte hain ki "
+                "kaise decide hota hai kya karna hai?"
+            )
+        if lang == "hi":
+            return (
+                f"आपने '{phrase}' कहा—क्या आप किसी हाल के उदाहरण से बता सकते हैं कि "
+                "असली निर्णय किस आधार पर होता है?"
+            )
         return (
             f"You mentioned '{phrase}'—can you give a specific recent example of what "
             "changes what you do in practice?"
@@ -192,6 +232,16 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.gap_kind == GapKind.EXCEPTION_NO_HANDLER:
         target = gap.target_label or "that exception"
+        if lang == "hinglish":
+            return (
+                f"Jab '{target}' hota hai to exactly kya steps lete hain aur kisko "
+                "approve ya escalate karna padta hai?"
+            )
+        if lang == "hi":
+            return (
+                f"जब '{target}' होता है तो आप ठीक-ठीक कौन से कदम उठाते हैं और किसे "
+                "सूचित या मंज़ूरी देनी होती है?"
+            )
         return (
             f"When '{target}' happens, what exact steps do you take to resolve it, "
             "and who has to sign off or step in?"
@@ -199,9 +249,23 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.gap_kind == GapKind.RULE_NO_THRESHOLD:
         target = gap.target_label or "approval rule"
+        if lang == "hinglish":
+            return f"Is {target} ke liye exact amount limit, threshold, ya condition kya hoti hai?"
+        if lang == "hi":
+            return f"इस {target} के लिए सटीक राशि सीमा या शर्त क्या लागू होती है?"
         return f"For that {target}, what exact threshold, dollar limit, or condition triggers it?"
 
     if gap.gap_kind == GapKind.HANDOFF_NO_RECIPIENT:
+        if lang == "hinglish":
+            return (
+                "Jab aap kaam aage bhejte hain ya approval ka wait karte hain, kaunsa exact "
+                "role ya team handle karta hai aur delay par follow-up kaise hota hai?"
+            )
+        if lang == "hi":
+            return (
+                "जब आप काम आगे भेजते हैं या मंज़ूरी का इंतज़ार करते हैं, तो कौन सा विभाग "
+                "या भूमिका इसे संभालती है और देरी होने पर आप फ़ॉलो-अप कैसे करते हैं?"
+            )
         return (
             "When you hand that work off or wait on an approval, which specific role or "
             "team receives it, and how do you chase it if it stalls?"
@@ -209,17 +273,35 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.gap_kind == GapKind.STEP_NO_EXCEPTIONS:
         target = gap.target_label or "that step"
+        if lang == "hinglish":
+            return f"'{target}' step ke dauran agar kuch missing, late ya galat ho to kya hota hai?"
+        if lang == "hi":
+            return f"'{target}' चरण में यदि कोई दस्तावेज़ छूट जाए, देर से आए या गलत हो तो क्या होता है?"
         return (
             f"Around the '{target}' step, what happens when something is missing, late, or wrong?"
         )
 
     if gap.technique == InterviewTechnique.CONCRETE_ANCHOR:
         if gap.topic == "steps":
+            if lang == "hinglish":
+                return (
+                    f"Pichhle typical {proc} case ko start se end tak batayein—aapne "
+                    "exactly kaun-kaun se steps liye?"
+                )
+            if lang == "hi":
+                return f"पिछले सामान्य {proc} मामले के शुरू से अंत तक के सटीक चरण बताइए।"
             return (
                 f"Walk me through the last typical {proc} case you handled from start "
                 "to finish—what were the exact steps?"
             )
         if gap.topic == "exceptions":
+            if lang == "hinglish":
+                return (
+                    f"Last {proc} case batayein jisme kuch gadbad hui—kya issue aaya "
+                    "aur aapne use kaise fix kiya?"
+                )
+            if lang == "hi":
+                return f"पिछले {proc} मामले में जब कोई समस्या आई तो क्या गड़बड़ थी और आपने उसे कैसे संभाला?"
             return (
                 f"Walk me through the last {proc} case that went wrong—what broke, "
                 "and how did you fix it?"
@@ -227,45 +309,112 @@ def _render_gap_template(gap: QuestionGap, state: DialogueState) -> str:
 
     if gap.technique == InterviewTechnique.MISSING_LATE_WRONG:
         if gap.topic == "workarounds":
+            if lang == "hinglish":
+                return (
+                    "Kaam chalaane ke liye log kya informal shortcuts, chhote variance "
+                    "tolerances, ya month-end jugaad use karte hain?"
+                )
+            if lang == "hi":
+                return (
+                    "काम को आगे बढ़ाने के लिए क्या लोग कोई अनौपचारिक शॉर्टकट, छोटी छूट सीमा "
+                    "या महीने के अंत का अलग तरीका अपनाते हैं?"
+                )
             return (
                 "Are there any unwritten shortcuts, small variance tolerances, or "
                 "month-end workarounds people rely on to keep things moving?"
             )
+        if lang == "hinglish":
+            return (
+                "Agar zaroori documents ya approvals missing, late ya galat hon to kaunse "
+                "specific exceptions sabse zyada aate hain?"
+            )
+        if lang == "hi":
+            return "जब ज़रूरी दस्तावेज़ या मंज़ूरी अधूरी, देर से या गलत हो तो कौन से विशेष अपवाद सबसे अधिक आते हैं?"
         return (
             "What happens when key documents or approvals are missing, late, or "
             "wrong—what specific exceptions come up most?"
         )
 
-    topic_templates: dict[str, str] = {
-        "role_and_scope": (
-            f"Thanks for joining. To start, what is your role and which part of the "
-            f"{proc} process do you handle day-to-day?"
-        ),
-        "decisions_and_thresholds": (
-            "What rules, approval limits, or conditions decide whether a case goes "
-            "straight through versus getting held or escalated?"
-        ),
-        "handoffs": (
-            "Who do you receive work from, who do you hand it off to next, and where "
-            "do delays usually happen?"
-        ),
-        "tools_and_documents": (
-            "Which exact systems, spreadsheets, messaging apps, and documents do you "
-            "use at each stage?"
-        ),
-        "inputs_and_outputs": (
-            "What triggers your work at the start, and what final output or record do "
-            "you produce when your part is done?"
-        ),
-        "volume_and_timing": (
-            "Roughly how many cases do you handle per day or week, and what turnaround "
-            "times or bottlenecks matter most?"
-        ),
+    topic_templates: dict[str, dict[Literal["en", "hi", "hinglish"], str]] = {
+        "role_and_scope": {
+            "en": (
+                f"Thanks for joining. To start, what is your role and which part of the "
+                f"{proc} process do you handle day-to-day?"
+            ),
+            "hinglish": (
+                f"Join karne ke liye thanks. Shuru karne ke liye, aapka role kya hai aur "
+                f"aap {proc} ka kaunsa hissa roz handle karte hain?"
+            ),
+            "hi": (
+                f"शामिल होने के लिए धन्यवाद। शुरुआत के लिए, आपकी भूमिका क्या है और आप "
+                f"{proc} प्रक्रिया का कौन सा हिस्सा संभालते हैं?"
+            ),
+        },
+        "decisions_and_thresholds": {
+            "en": (
+                "What rules, approval limits, or conditions decide whether a case goes "
+                "straight through versus getting held or escalated?"
+            ),
+            "hinglish": (
+                "Kaunse rules, approval limits, ya conditions decide karte hain ki case "
+                "seedha pass hoga ya hold/escalate hoga?"
+            ),
+            "hi": (
+                "वे कौन से नियम, मंज़ूरी सीमाएं या शर्तें हैं जो तय करती हैं कि मामला सीधे आगे बढ़ेगा या रोका जाएगा?"
+            ),
+        },
+        "handoffs": {
+            "en": (
+                "Who do you receive work from, who do you hand it off to next, and where "
+                "do delays usually happen?"
+            ),
+            "hinglish": (
+                "Aapko kaam kisse milta hai, aage kisko dete hain, aur sabse zyada delay "
+                "kahan hota hai?"
+            ),
+            "hi": ("आपको काम किससे मिलता है, आप आगे किसे सौंपते हैं, और देरी मुख्य रूप से कहां होती है?"),
+        },
+        "tools_and_documents": {
+            "en": (
+                "Which exact systems, spreadsheets, messaging apps, and documents do you "
+                "use at each stage?"
+            ),
+            "hinglish": (
+                "Har step par aap kaunse systems, spreadsheets, messaging apps, aur "
+                "documents use karte hain?"
+            ),
+            "hi": ("प्रत्येक चरण में आप कौन से सॉफ़्टवेयर, स्प्रेडशीट, संदेश ऐप और दस्तावेज़ उपयोग करते हैं?"),
+        },
+        "inputs_and_outputs": {
+            "en": (
+                "What triggers your work at the start, and what final output or record do "
+                "you produce when your part is done?"
+            ),
+            "hinglish": (
+                "Aapka kaam start kaise trigger hota hai, aur complete hone par aap kya "
+                "output ya record banate hain?"
+            ),
+            "hi": (
+                "आपका काम शुरुआत में किस चीज़ से शुरू होता है और पूरा होने पर आप क्या "
+                "अंतिम रिकॉर्ड या आउटपुट तैयार करते हैं?"
+            ),
+        },
+        "volume_and_timing": {
+            "en": (
+                "Roughly how many cases do you handle per day or week, and what turnaround "
+                "times or bottlenecks matter most?"
+            ),
+            "hinglish": (
+                "Rozana ya weekly lagbhag kitne cases aate hain, aur turnaround time ya "
+                "bottlenecks kahan aate hain?"
+            ),
+            "hi": ("प्रतिदिन या सप्ताह में लगभग कितने मामले आते हैं और सबसे बड़ी देरी कहां होती है?"),
+        },
     }
-    return topic_templates.get(
-        gap.topic,
-        f"Could you tell me more about {gap.topic.replace('_', ' ')} in your workflow?",
-    )
+    by_lang = topic_templates.get(gap.topic)
+    if by_lang is not None:
+        return by_lang[lang]
+    return f"Could you tell me more about {gap.topic.replace('_', ' ')} in your workflow?"
 
 
 class DialogueManager:

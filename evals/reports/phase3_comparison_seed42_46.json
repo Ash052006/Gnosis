@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T18:50:15.113751+00:00",
-  "git_commit": "1eaae4b",
+  "generated_at": "2026-12-18T07:43:57.829545+00:00",
+  "git_commit": "c083820",
   "dataset_version": "synthetic-ap-v1",
   "synthetic_disclaimer": "SYNTHETIC - DO NOT TREAT AS REAL CUSTOMER DATA. Simulated employees are easier than real ones.",
   "seed": 42,
@@ -101,8 +101,8 @@
       "exception_recall": 1.0,
       "hallucinated_edge_rate": 0.0,
       "evidence_validity_rate": 1.0,
-      "questions_asked_total": 57,
-      "questions_per_exception_found": 5.7,
+      "questions_asked_total": 62,
+      "questions_per_exception_found": 6.2,
       "matched_node_count": 51,
       "ground_truth_node_count": 57,
       "extracted_node_count": 51,
@@ -199,20 +199,20 @@
       "seed": 43,
       "mode": "scripted",
       "node_precision": 1.0,
-      "node_recall": 0.8596,
+      "node_recall": 0.8772,
       "edge_precision": 1.0,
-      "edge_recall": 0.5632,
-      "exception_recall": 0.8,
+      "edge_recall": 0.5977,
+      "exception_recall": 0.9,
       "hallucinated_edge_rate": 0.0,
       "evidence_validity_rate": 1.0,
-      "questions_asked_total": 58,
-      "questions_per_exception_found": 7.25,
-      "matched_node_count": 49,
+      "questions_asked_total": 66,
+      "questions_per_exception_found": 7.33,
+      "matched_node_count": 50,
       "ground_truth_node_count": 57,
-      "extracted_node_count": 49,
-      "matched_edge_count": 49,
+      "extracted_node_count": 50,
+      "matched_edge_count": 52,
       "ground_truth_edge_count": 87,
-      "extracted_edge_count": 49,
+      "extracted_edge_count": 52,
       "matched_exceptions": [
         "Missing Purchase Order",
         "Price Mismatch",
@@ -221,11 +221,11 @@
         "Unknown Vendor",
         "GRN Quantity Mismatch",
         "GST or Tax Mismatch",
-        "Expired Contract Rate"
+        "Expired Contract Rate",
+        "Split PO Threshold Bypass"
       ],
       "missed_exceptions": [
-        "Bank Detail Change Hold",
-        "Split PO Threshold Bypass"
+        "Bank Detail Change Hold"
       ],
       "cost_usd": 0.0
     },
@@ -304,20 +304,20 @@
       "seed": 44,
       "mode": "scripted",
       "node_precision": 1.0,
-      "node_recall": 0.8596,
+      "node_recall": 0.8772,
       "edge_precision": 1.0,
-      "edge_recall": 0.5632,
-      "exception_recall": 0.8,
+      "edge_recall": 0.5977,
+      "exception_recall": 0.9,
       "hallucinated_edge_rate": 0.0,
       "evidence_validity_rate": 1.0,
-      "questions_asked_total": 58,
-      "questions_per_exception_found": 7.25,
-      "matched_node_count": 49,
+      "questions_asked_total": 64,
+      "questions_per_exception_found": 7.11,
+      "matched_node_count": 50,
       "ground_truth_node_count": 57,
-      "extracted_node_count": 49,
-      "matched_edge_count": 49,
+      "extracted_node_count": 50,
+      "matched_edge_count": 52,
       "ground_truth_edge_count": 87,
-      "extracted_edge_count": 49,
+      "extracted_edge_count": 52,
       "matched_exceptions": [
         "Missing Purchase Order",
         "Price Mismatch",
@@ -326,11 +326,11 @@
         "Unknown Vendor",
         "GRN Quantity Mismatch",
         "GST or Tax Mismatch",
-        "Expired Contract Rate"
+        "Expired Contract Rate",
+        "Split PO Threshold Bypass"
       ],
       "missed_exceptions": [
-        "Bank Detail Change Hold",
-        "Split PO Threshold Bypass"
+        "Bank Detail Change Hold"
       ],
       "cost_usd": 0.0
     },
@@ -409,20 +409,20 @@
       "seed": 45,
       "mode": "scripted",
       "node_precision": 1.0,
-      "node_recall": 0.8596,
+      "node_recall": 0.8772,
       "edge_precision": 1.0,
-      "edge_recall": 0.5632,
-      "exception_recall": 0.8,
+      "edge_recall": 0.5977,
+      "exception_recall": 0.9,
       "hallucinated_edge_rate": 0.0,
       "evidence_validity_rate": 1.0,
-      "questions_asked_total": 60,
-      "questions_per_exception_found": 7.5,
-      "matched_node_count": 49,
+      "questions_asked_total": 65,
+      "questions_per_exception_found": 7.22,
+      "matched_node_count": 50,
       "ground_truth_node_count": 57,
-      "extracted_node_count": 49,
-      "matched_edge_count": 49,
+      "extracted_node_count": 50,
+      "matched_edge_count": 52,
       "ground_truth_edge_count": 87,
-      "extracted_edge_count": 49,
+      "extracted_edge_count": 52,
       "matched_exceptions": [
         "Missing Purchase Order",
         "Price Mismatch",
@@ -431,11 +431,11 @@
         "Unknown Vendor",
         "GRN Quantity Mismatch",
         "GST or Tax Mismatch",
-        "Expired Contract Rate"
+        "Expired Contract Rate",
+        "Split PO Threshold Bypass"
       ],
       "missed_exceptions": [
-        "Bank Detail Change Hold",
-        "Split PO Threshold Bypass"
+        "Bank Detail Change Hold"
       ],
       "cost_usd": 0.0
     },
@@ -514,20 +514,20 @@
       "seed": 46,
       "mode": "scripted",
       "node_precision": 1.0,
-      "node_recall": 0.8596,
+      "node_recall": 0.8772,
       "edge_precision": 1.0,
-      "edge_recall": 0.5862,
-      "exception_recall": 0.8,
+      "edge_recall": 0.6207,
+      "exception_recall": 0.9,
       "hallucinated_edge_rate": 0.0,
       "evidence_validity_rate": 1.0,
-      "questions_asked_total": 58,
-      "questions_per_exception_found": 7.25,
-      "matched_node_count": 49,
+      "questions_asked_total": 64,
+      "questions_per_exception_found": 7.11,
+      "matched_node_count": 50,
       "ground_truth_node_count": 57,
-      "extracted_node_count": 49,
-      "matched_edge_count": 51,
+      "extracted_node_count": 50,
+      "matched_edge_count": 54,
       "ground_truth_edge_count": 87,
-      "extracted_edge_count": 51,
+      "extracted_edge_count": 54,
       "matched_exceptions": [
         "Missing Purchase Order",
         "Price Mismatch",
@@ -536,11 +536,11 @@
         "Unknown Vendor",
         "GRN Quantity Mismatch",
         "GST or Tax Mismatch",
-        "Expired Contract Rate"
+        "Expired Contract Rate",
+        "Split PO Threshold Bypass"
       ],
       "missed_exceptions": [
-        "Bank Detail Change Hold",
-        "Split PO Threshold Bypass"
+        "Bank Detail Change Hold"
       ],
       "cost_usd": 0.0
     }
@@ -595,15 +595,15 @@
         45,
         46
       ],
-      "exception_recall_mean": 0.84,
-      "exception_recall_min": 0.8,
+      "exception_recall_mean": 0.92,
+      "exception_recall_min": 0.9,
       "exception_recall_max": 1.0,
-      "exception_recall_stdev": 0.0894,
+      "exception_recall_stdev": 0.0447,
       "hallucinated_edge_rate_mean": 0.0,
       "evidence_validity_mean": 1.0,
-      "questions_asked_mean": 58.2,
-      "node_recall_mean": 0.8666,
-      "edge_recall_mean": 0.5816,
+      "questions_asked_mean": 64.2,
+      "node_recall_mean": 0.8807,
+      "edge_recall_mean": 0.6092,
       "total_cost_usd": 0.0
     }
   ],
