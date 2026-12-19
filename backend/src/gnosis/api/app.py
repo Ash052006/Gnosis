@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 
 from gnosis import __version__
-from gnosis.api.routes import health, interviews, ws_interview
+from gnosis.api.routes import graph, health, interviews, ws_interview
 from gnosis.core.config import Settings, get_settings
 from gnosis.core.logging import configure_logging
 from gnosis.interview.coverage import DialoguePolicy
@@ -102,5 +102,6 @@ def create_app(
 
     app.include_router(health.router)
     app.include_router(interviews.router)
+    app.include_router(graph.router)
     app.include_router(ws_interview.router)
     return app

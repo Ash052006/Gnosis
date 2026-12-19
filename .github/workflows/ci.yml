@@ -87,6 +87,7 @@ jobs:
         run: >-
           uv run python -m gnosis.evals run
           --interviewer fixed_script,coverage_driven
+          --extractor phase5
           --mode scripted
           --seeds 42,43
           --output-dir /tmp/gnosis-ci-evals

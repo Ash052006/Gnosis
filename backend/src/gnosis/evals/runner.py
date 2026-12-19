@@ -9,6 +9,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -25,6 +26,13 @@ from gnosis.evals.ground_truth import (
 )
 from gnosis.evals.scoring import EvaluationScores, score_extracted_graph
 from gnosis.evals.simulator import SimulatedEmployee, SimulatedTranscript, run_simulated_interview
+from gnosis.extraction.pipeline import (
+    EXTRACTION_PROMPT_VERSION,
+    extract_verified_claims_from_turns,
+)
+from gnosis.extraction.resolver import resolve_verified_claims_to_graph
+from gnosis.extraction.schemas import TurnSourceRecord
+from gnosis.graph.ontology import ContextGraph
 from gnosis.interview.coverage import DialoguePolicy
 from gnosis.interview.dialogue import DialogueManager
 from gnosis.llm.base import LLMProvider
@@ -226,12 +234,47 @@ def render_markdown_report(report: EvaluationReport) -> str:
             "## Limits of the Synthetic Setup",
             "- Simulated employees are easier than real employees: they stay within clean text "
             "turns, do not suffer ASR errors, and do not hesitate due to workplace trust concerns.",
-            "- The Phase 2 baseline extractor uses lexical + alias matching rather than full "
-            "LLM/NLI entailment (coming in Phase 5).",
+            "- Scripted offline mode evaluates deterministic verification & entailment "
+            "heuristics; live Groq/Gemini extraction runs require `--mode llm`.",
             "",
         ]
     )
     return "\n".join(lines)
+
+
+async def _run_phase5_extractor(
+    transcripts: list[SimulatedTranscript],
+    *,
+    gt: SyntheticCompanyGroundTruth,
+    llm: LLMProvider | None,
+) -> ContextGraph:
+    turns: list[TurnSourceRecord] = []
+    for tr in transcripts:
+        for t in tr.turns:
+            if t.speaker != "interviewee" or not t.text.strip():
+                continue
+            turns.append(
+                TurnSourceRecord(
+                    interview_id=tr.interview_id,
+                    turn_index=t.turn_index,
+                    speaker_pseudonym=tr.persona_id,
+                    role_label=tr.role_label,
+                    text=t.text,
+                    process_name=gt.process_name,
+                )
+            )
+    batch = await extract_verified_claims_from_turns(
+        turns,
+        llm=llm,
+        tenant_id=uuid.uuid4() if llm is not None else None,
+        vocabulary_graph=gt.graph,
+    )
+    resolved = resolve_verified_claims_to_graph(
+        process_name=gt.process_name,
+        node_claims=batch.nodes,
+        edge_claims=batch.edges,
+    )
+    return resolved.graph
 
 
 async def run_evaluation(
@@ -240,6 +283,7 @@ async def run_evaluation(
     seed: int = 42,
     seeds: list[int] | None = None,
     mode: Literal["scripted", "llm"] = "scripted",
+    extractor_name: Literal["baseline", "phase5"] = "phase5",
     max_turns_per_persona: int = 16,
     persona_limit: int | None = None,
     ground_truth: SyntheticCompanyGroundTruth | None = None,
@@ -277,7 +321,11 @@ async def run_evaluation(
                 )
                 transcripts.append(tr)
 
-            extracted = extract_baseline_graph(transcripts, vocabulary_graph=gt.graph)
+            extracted = (
+                extract_baseline_graph(transcripts, vocabulary_graph=gt.graph)
+                if extractor_name == "baseline"
+                else await _run_phase5_extractor(transcripts, gt=gt, llm=llm)
+            )
             scored = score_extracted_graph(
                 interviewer_name=interviewer_name,
                 seed=cur_seed,
@@ -290,6 +338,9 @@ async def run_evaluation(
             transcripts_by_key[f"{interviewer_name}:{cur_seed}"] = transcripts
 
     summaries = summarize_across_seeds(scores)
+    ext_prompt = (
+        EXTRACTOR_PROMPT_VERSION if extractor_name == "baseline" else EXTRACTION_PROMPT_VERSION
+    )
     report = EvaluationReport(
         generated_at=datetime.now(UTC).isoformat(),
         git_commit=_git_commit_short(),
@@ -302,7 +353,7 @@ async def run_evaluation(
         prompt_versions={
             "dialogue_manager": DialogueManager.PROMPT_VERSION,
             "simulated_employee": SimulatedEmployee.PROMPT_VERSION,
-            "extractor": EXTRACTOR_PROMPT_VERSION,
+            "extractor": ext_prompt,
         },
         total_cost_usd=round(sum(s.cost_usd for s in scores), 6),
         scores=scores,
@@ -347,6 +398,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional comma-separated seeds (e.g. 42,43,44,45,46)",
     )
     run_p.add_argument("--mode", choices=["scripted", "llm"], default="scripted")
+    run_p.add_argument("--extractor", choices=["baseline", "phase5"], default="phase5")
     run_p.add_argument("--max-turns-per-persona", type=int, default=16)
     run_p.add_argument("--persona-limit", type=int, default=None)
     run_p.add_argument("--output-dir", default="evals/reports")
@@ -380,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
             seed=parsed_seeds[0],
             seeds=parsed_seeds,
             mode=args.mode,
+            extractor_name=args.extractor,
             max_turns_per_persona=args.max_turns_per_persona,
             persona_limit=args.persona_limit,
         )
