@@ -5,12 +5,13 @@ from __future__ import annotations
 import asyncio
 import math
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from typing import Any
 
 import numpy as np
 
 from gnosis.voice.base import ASRSegment, TranscriptionResult
+from gnosis.voice.vocab import apply_post_asr_vocab_correction, build_asr_initial_prompt
 
 
 def pcm16_bytes_to_float32(audio_pcm: bytes) -> np.ndarray[Any, np.dtype[np.float32]]:
@@ -56,14 +57,27 @@ class FasterWhisperASRProvider:
         self,
         audio_f32: np.ndarray[Any, np.dtype[np.float32]],
         language: str | None,
+        hotwords: Sequence[str] | None = None,
     ) -> TranscriptionResult:
         started = time.perf_counter()
         model = self._load_model_sync()
-        segments, info = model.transcribe(
-            audio_f32,
-            language=language,
-            vad_filter=False,
-        )
+        kwargs: dict[str, Any] = {
+            "language": language,
+            "vad_filter": False,
+        }
+        prompt = build_asr_initial_prompt(hotwords, language=language)
+        if prompt is not None:
+            kwargs["initial_prompt"] = prompt
+        if hotwords:
+            kwargs["hotwords"] = ", ".join(h.strip() for h in hotwords if h.strip())
+
+        try:
+            segments, info = model.transcribe(audio_f32, **kwargs)
+        except TypeError:
+            # Older CTranslate2/faster-whisper versions may omit hotwords kwarg.
+            kwargs.pop("hotwords", None)
+            segments, info = model.transcribe(audio_f32, **kwargs)
+
         texts: list[str] = []
         confidences: list[float] = []
         for seg in segments:
@@ -75,8 +89,11 @@ class FasterWhisperASRProvider:
 
         avg_conf = sum(confidences) / len(confidences) if confidences else 0.0
         detected_lang = str(getattr(info, "language", language or "en"))
+        raw_text = " ".join(texts).strip()
+        if hotwords is not None and raw_text:
+            raw_text, _ = apply_post_asr_vocab_correction(raw_text, hotwords)
         return TranscriptionResult(
-            text=" ".join(texts).strip(),
+            text=raw_text,
             language=detected_lang,
             confidence=round(avg_conf, 4),
             duration_ms=(time.perf_counter() - started) * 1000.0,
@@ -86,7 +103,7 @@ class FasterWhisperASRProvider:
         """Load model once and run a 0.25s silent pass."""
         async with self._lock:
             silence = np.zeros(4000, dtype=np.float32)
-            await asyncio.to_thread(self._transcribe_sync, silence, "en")
+            await asyncio.to_thread(self._transcribe_sync, silence, "en", None)
 
     async def transcribe(
         self,
@@ -94,6 +111,7 @@ class FasterWhisperASRProvider:
         *,
         sample_rate: int = 16000,
         language: str | None = None,
+        hotwords: Sequence[str] | None = None,
         timeout_seconds: float = 30.0,
     ) -> TranscriptionResult:
         _ = sample_rate
@@ -106,7 +124,7 @@ class FasterWhisperASRProvider:
                 duration_ms=0.0,
             )
         async with self._lock, asyncio.timeout(timeout_seconds):
-            return await asyncio.to_thread(self._transcribe_sync, audio_f32, language)
+            return await asyncio.to_thread(self._transcribe_sync, audio_f32, language, hotwords)
 
     async def stream(
         self,

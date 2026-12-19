@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import uuid
 import wave
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
 
 import httpx
@@ -46,9 +46,10 @@ class _DeterministicFixtureASR:
         *,
         sample_rate: int = 16000,
         language: str | None = None,
+        hotwords: Sequence[str] | None = None,
         timeout_seconds: float = 30.0,
     ) -> TranscriptionResult:
-        _ = (sample_rate, language, timeout_seconds)
+        _ = (sample_rate, language, hotwords, timeout_seconds)
         assert len(audio_pcm) > 0
         return TranscriptionResult(
             text=(
@@ -366,5 +367,114 @@ def test_websocket_full_turn_from_wav_fixture_without_microphone() -> None:
             assert detail.status_code == 200
             assert detail.json()["evidence_count"] >= 1
             assert detail.json()["status"] == "stopped"
+    finally:
+        asyncio.run(_teardown_tenant(tenant_id))
+
+
+def test_websocket_low_confidence_asr_prompts_repeat_without_polluting_evidence() -> None:
+    assert _WAV_FIXTURE.exists()
+    settings = _test_settings()
+    settings.asr_min_confidence = 0.50
+    import asyncio
+
+    class _LowConfidenceASR(_DeterministicFixtureASR):
+        async def transcribe(
+            self,
+            audio_pcm: bytes,
+            *,
+            sample_rate: int = 16000,
+            language: str | None = None,
+            hotwords: Sequence[str] | None = None,
+            timeout_seconds: float = 30.0,
+        ) -> TranscriptionResult:
+            _ = (audio_pcm, sample_rate, language, hotwords, timeout_seconds)
+            return TranscriptionResult(
+                text="garbled background blur",
+                language="en",
+                confidence=0.18,
+                duration_ms=10.0,
+            )
+
+    async def _setup_tenant() -> uuid.UUID:
+        eng = create_engine(settings, database_url=settings.migration_database_url)
+        try:
+            return await _create_tenant(eng)
+        finally:
+            await eng.dispose()
+
+    async def _teardown_tenant(tid: uuid.UUID) -> None:
+        eng = create_engine(settings, database_url=settings.migration_database_url)
+        try:
+            await _cleanup_tenants(eng, [tid])
+        finally:
+            await eng.dispose()
+
+    tenant_id = asyncio.run(_setup_tenant())
+    try:
+        bundle = VoiceProviderBundle(
+            asr=_LowConfidenceASR(),
+            tts=_DeterministicFixtureTTS(),
+            vad=SileroVADProvider(threshold=0.35),
+        )
+        app = create_app(
+            settings,
+            voice_bundle=bundle,
+            dialogue_manager=DialogueManager(llm=None),
+        )
+        with TestClient(app) as client:
+            create_resp = client.post(
+                "/api/v1/interviews",
+                headers={"X-Tenant-Id": str(tenant_id)},
+                json={"pseudonym": "lowconf_user", "role_label": "AP Clerk"},
+            )
+            interview_id = create_resp.json()["interview_id"]
+            client.post(
+                f"/api/v1/interviews/{interview_id}/consent",
+                headers={"X-Tenant-Id": str(tenant_id)},
+                json={"accepted": True},
+            )
+            with client.websocket_connect(
+                f"/ws/interview?tenant_id={tenant_id}&interview_id={interview_id}"
+            ) as ws:
+                ws.receive_json()  # session_ready
+                ws.send_json({"type": "start"})
+                while True:
+                    msg = ws.receive()
+                    if "text" in msg and msg["text"] is not None:
+                        ev = __import__("json").loads(msg["text"])
+                        if ev.get("type") == "state_change" and ev.get("state") == "LISTENING":
+                            break
+
+                with wave.open(str(_WAV_FIXTURE), "rb") as wf:
+                    pcm_all = wf.readframes(wf.getnframes())
+                for off in range(0, len(pcm_all), 3200):
+                    ws.send_bytes(pcm_all[off : off + 3200])
+                ws.send_json({"type": "end_of_speech"})
+
+                saw_clarify = False
+                while True:
+                    msg = ws.receive()
+                    if "text" in msg and msg["text"] is not None:
+                        ev = __import__("json").loads(msg["text"])
+                        if ev.get("type") == "clarify_repeat":
+                            saw_clarify = True
+                        if ev.get("type") == "state_change" and ev.get("state") == "LISTENING":
+                            break
+                assert saw_clarify is True
+
+                ws.send_json({"type": "stop"})
+                while True:
+                    msg = ws.receive()
+                    if "text" in msg and msg["text"] is not None:
+                        ev = __import__("json").loads(msg["text"])
+                        if ev.get("type") == "state_change" and ev.get("state") == "ENDED":
+                            break
+
+            detail = client.get(
+                f"/api/v1/interviews/{interview_id}",
+                headers={"X-Tenant-Id": str(tenant_id)},
+            )
+            assert detail.status_code == 200
+            assert detail.json()["evidence_count"] == 0
     finally:
         asyncio.run(_teardown_tenant(tenant_id))

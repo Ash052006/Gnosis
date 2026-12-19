@@ -12,6 +12,7 @@ import httpx
 import numpy as np
 
 from gnosis.voice.base import TTSChunk
+from gnosis.voice.tts_normalizer import normalize_text_for_tts
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?।])\s+")
 _PCM16_CHUNK_BYTES = 4800  # 100ms of 24 kHz 16-bit mono PCM
@@ -141,14 +142,15 @@ class KokoroTTSProvider:
         language: str = "en",
         timeout_seconds: float = 20.0,
     ) -> tuple[bytes, int]:
-        if not text.strip():
+        spoken = normalize_text_for_tts(text, language=language)
+        if not spoken:
             return b"", 24000
         voice, lang = self._voice_and_lang(language)
         async with self._lock, asyncio.timeout(timeout_seconds):
             kokoro = await self._ensure_loaded()
             samples, sample_rate = await asyncio.to_thread(
                 kokoro.create,
-                text,
+                spoken,
                 voice,
                 1.0,
                 lang,
@@ -162,7 +164,8 @@ class KokoroTTSProvider:
         language: str = "en",
         timeout_seconds: float = 20.0,
     ) -> AsyncIterator[TTSChunk]:
-        phrases = _split_tts_phrases(text)
+        spoken = normalize_text_for_tts(text, language=language)
+        phrases = _split_tts_phrases(spoken)
         if not phrases:
             return
         voice, lang = self._voice_and_lang(language)

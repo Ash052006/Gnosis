@@ -67,6 +67,8 @@ class Settings(BaseSettings):
     asr_device: Literal["auto", "cpu", "cuda"] = "cpu"
     asr_compute_type: str = "int8"
     asr_timeout_seconds: float = Field(default=30.0, gt=0.0, le=120.0)
+    asr_min_confidence: float = Field(default=0.35, ge=0.0, le=1.0)
+    asr_enable_vocab_biasing: bool = True
 
     tts_provider: Literal["kokoro"] = "kokoro"
     tts_kokoro_voice_en: str = "af_heart"
@@ -77,8 +79,12 @@ class Settings(BaseSettings):
 
     vad_provider: Literal["silero"] = "silero"
     vad_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
-    vad_silence_ms: int = Field(default=1800, ge=200, le=10000)
+    vad_backchannel_silence_ms: int = Field(default=1200, ge=300, le=5000)
+    vad_silence_ms: int = Field(default=2200, ge=200, le=10000)
     vad_min_speech_ms: int = Field(default=300, ge=100, le=5000)
+    vad_max_turn_seconds: float = Field(default=45.0, ge=5.0, le=300.0)
+    barge_in_grace_ms: int = Field(default=350, ge=0, le=3000)
+    barge_in_min_speech_ms: int = Field(default=250, ge=50, le=2000)
 
     voice_preload: bool = False
     voice_queue_maxsize: int = Field(default=128, ge=8, le=2048)

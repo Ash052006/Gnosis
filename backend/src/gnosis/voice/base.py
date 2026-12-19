@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
@@ -63,6 +63,7 @@ class ASRProvider(Protocol):
         *,
         sample_rate: int = 16000,
         language: str | None = None,
+        hotwords: Sequence[str] | None = None,
         timeout_seconds: float = 30.0,
     ) -> TranscriptionResult:
         """Transcribe raw 16-bit signed mono PCM audio."""

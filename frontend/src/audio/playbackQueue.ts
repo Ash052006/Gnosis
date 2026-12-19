@@ -22,6 +22,9 @@ export class FlushablePlaybackQueue {
   }
 
   public startGeneration(generationId: number): void {
+    if (generationId < this.currentGenerationId) {
+      return;
+    }
     if (generationId !== this.currentGenerationId) {
       this.flush(generationId);
     }

@@ -31,6 +31,8 @@ All external libraries and container base images are checked before adoption per
 | `onnxruntime` | `1.32.0` | MIT | ONNX inference runtime for VAD & TTS | Active |
 | `numpy` | `2.5.5` | BSD-3-Clause | PCM audio array processing | Active |
 | `torch` | `2.15.0` | BSD-3-Clause | Tensor wrapper required by `silero-vad` | Active |
+| `jiwer` | `4.0.0` | Apache-2.0 | WER/CER reference cross-check (dev, Phase 4) | Active |
+| `rapidfuzz` | `4.0.1` | MIT | Post-ASR fuzzy domain vocabulary repair (Phase 4 dependency via runtime/dev) | Active |
 
 ## Frontend (Node / npm, verified from `node_modules/*/package.json`)
 

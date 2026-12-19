@@ -181,13 +181,29 @@ export function App() {
               language: String(msg.language || ""),
             },
           ]);
+        } else if (msgType === "backchannel") {
+          setCaptions((prev) => [
+            ...prev,
+            {
+              id: `b-${Date.now()}-${prev.length}`,
+              speaker: "agent",
+              text: String(msg.text || "Still listening..."),
+              language: String(msg.language || ""),
+            },
+          ]);
         } else if (msgType === "tts_start") {
           const gen = Number(msg.generation_id || 0);
           const sr = Number(msg.sample_rate || 24000);
-          ttsMetaRef.current = { generationId: gen, sampleRate: sr };
+          if (gen >= ttsMetaRef.current.generationId) {
+            ttsMetaRef.current = { generationId: gen, sampleRate: sr };
+          }
           playbackRef.current?.startGeneration(gen);
         } else if (msgType === "flush_audio") {
-          playbackRef.current?.flush(Number(msg.generation_id || 0) + 1);
+          const minNextGen = Number(msg.generation_id || 0) + 1;
+          if (minNextGen > ttsMetaRef.current.generationId) {
+            ttsMetaRef.current = { ...ttsMetaRef.current, generationId: minNextGen };
+          }
+          playbackRef.current?.flush(minNextGen);
         } else if (msgType === "timing") {
           setTiming({
             generation_id: Number(msg.generation_id || 0),

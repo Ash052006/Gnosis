@@ -38,7 +38,9 @@ All JSON control messages carry `"protocol_version": "1.0"`.
 | `agent_caption` | `text`, `language`, `topic`, `generation_id`, `turn_index`, `ended` | Interviewer question or closing text. |
 | `tts_start` | `generation_id`, `sample_rate`, `channels`, `sample_width_bytes` | Precedes binary TTS PCM frames for `generation_id`. |
 | `tts_end` | `generation_id` | Signals all TTS binary frames for `generation_id` were sent. |
-| `flush_audio` | `generation_id` | Instructs client to drop queued playback audio from stale generations. |
+| `flush_audio` | `generation_id` | Instructs client to drop queued playback audio from stale generations (`<= generation_id`). |
+| `backchannel` | `text`, `language` | Short patient listening cue emitted after `GNOSIS_VAD_BACKCHANNEL_SILENCE_MS` pause without ending turn. |
+| `clarify_repeat` | `text`, `language`, `asr_confidence`, `generation_id` | Polite repeat prompt when ASR confidence is below `GNOSIS_ASR_MIN_CONFIDENCE` (does not persist corrupt evidence). |
 | `timing` | `generation_id`, `end_of_speech_ms`, `asr_ms`, `llm_first_token_ms`, `tts_first_chunk_ms`, `total_ms` | Per-turn latency breakdown. |
 | `error` | `code`, `message` | Structured error (`CONSENT_REQUIRED`, `NOT_FOUND`, `INVALID_STATE`, `BAD_MESSAGE`). |
 
